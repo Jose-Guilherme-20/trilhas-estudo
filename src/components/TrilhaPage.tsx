@@ -3,6 +3,7 @@ import { getTrilha } from '../trilhas'
 import { taskKey, totalTarefas, useProgress } from '../storage'
 import Conceito from './Conceito'
 import Progresso from './Progresso'
+import NaPratica from './NaPratica'
 
 export default function TrilhaPage() {
   const { id, semana } = useParams()
@@ -83,6 +84,8 @@ export default function TrilhaPage() {
       </section>
 
       <Conceito key={`${trilha.id}-${atual.n}`} conceito={atual.conceito} />
+
+      <NaPratica exemplos={atual.exemplos} exercicio={atual.exercicio} />
 
       <section className="bloco">
         <h3 className="h3">Perguntas de entrevista</h3>

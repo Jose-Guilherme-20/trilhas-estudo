@@ -1,19 +1,106 @@
 {
   "id": "react",
   "titulo": "React e React Native",
-  "subtitulo": "Da web ao mobile com o mesmo modelo mental · 6 semanas",
+  "subtitulo": "Baseada nos seus projetos react/crud e my-first-app e no Módulo 0 da sua trilha · 7 semanas",
   "sigla": "RN",
   "semanas": [
     {
       "n": 1,
+      "titulo": "Do HTML ao React",
+      "objetivo": "Construir a mesma lista duas vezes, em JS puro e em React, e entender por que o React atualiza só o que mudou. Baseada no Módulo 0 da sua trilha, com laboratórios no navegador.",
+      "tarefas": [
+        "Fazer a lista de estudos em JS puro e notar quantas vezes precisa chamar desenhar()",
+        "Refazer em React com useState e componente ItemDeEstudo",
+        "Exercício: botão Limpar tudo (JS puro e React)",
+        "Exercício: mensagem de lista vazia com renderização condicional",
+        "Exercício: extrair o componente FormNovoItem"
+      ],
+      "conceito": {
+        "titulo": "Imperativo x declarativo",
+        "analogia": "Em JS puro, a professora apaga o quadro inteiro e reescreve a lista de presença a cada aluno que chega. No React ela mantém o diário de classe (estado) e um modelo de quadro (componente); uma monitora compara e escreve só o nome novo. Componentes são atividades de uma sequência didática e props são as orientações que cada uma recebe.",
+        "cotidiano": "O carrinho de um app de delivery: ao adicionar uma pizza mudam o número no ícone, o subtotal e o botão Finalizar. Em React todos leem o mesmo estado e se atualizam sozinhos.",
+        "mapa": [
+          {
+            "t": "Do HTML ao React",
+            "f": [
+              {
+                "t": "Imperativo (JS puro)",
+                "f": [
+                  {
+                    "t": "Buscar elementos no DOM"
+                  },
+                  {
+                    "t": "Recriar a tela à mão"
+                  }
+                ]
+              },
+              {
+                "t": "Declarativo (React)",
+                "f": [
+                  {
+                    "t": "Tela = função(estado)"
+                  },
+                  {
+                    "t": "Componente e props"
+                  },
+                  {
+                    "t": "useState e imutabilidade"
+                  },
+                  {
+                    "t": "key dá identidade aos itens"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exemplos": [
+        {
+          "titulo": "Em JS puro",
+          "explicacao": "Os dados ficam soltos e toda mudança obriga a chamar desenhar().",
+          "linguagem": "javascript",
+          "codigo": "const itens = [];\nfunction desenhar() {\n  lista.innerHTML = '';\n  itens.forEach((texto, i) => {\n    const li = document.createElement('li');\n    li.textContent = texto;\n    lista.appendChild(li);\n  });\n}\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n  itens.push(campo.value);\n  desenhar(); // esquecer esta linha deixa a tela desatualizada\n});"
+        },
+        {
+          "titulo": "O mesmo em React",
+          "explicacao": "Não existe mais desenhar(): a tela é função de itens. Sempre crie um array novo.",
+          "linguagem": "jsx",
+          "codigo": "function App() {\n  const [itens, setItens] = useState([]);\n  const [campo, setCampo] = useState('');\n\n  function adicionar(e) {\n    e.preventDefault();\n    const texto = campo.trim();\n    if (!texto) return;\n    setItens((atual) => [...atual, { id: crypto.randomUUID(), texto }]);\n    setCampo('');\n  }\n\n  return (\n    <>\n      <form onSubmit={adicionar}>\n        <input value={campo} onChange={(e) => setCampo(e.target.value)} />\n        <button>Adicionar</button>\n      </form>\n      <ul>{itens.map((i) => <li key={i.id}>{i.texto}</li>)}</ul>\n    </>\n  );\n}"
+        },
+        {
+          "titulo": "Lista vazia (renderização condicional)",
+          "explicacao": "Solução do exercício 3.",
+          "linguagem": "jsx",
+          "codigo": "{itens.length === 0 ? (\n  <p>Nada para estudar 🎉</p>\n) : (\n  <ul>{itens.map((i) => <ItemDeEstudo key={i.id} item={i} onConcluir={concluir} />)}</ul>\n)}"
+        }
+      ],
+      "exercicio": "Extraia o formulário para function FormNovoItem({ onAdicionar }), com o campo de texto como estado do próprio componente.\n\nPronto quando: o App só usa <FormNovoItem onAdicionar={adicionar} />, o item aparece na lista e o campo limpa depois de adicionar.",
+      "perguntas": [
+        {
+          "p": "Adicionando 1 item a uma lista de 50 no React, o que acontece no DOM?",
+          "r": "Só o novo <li> é criado. O React compara a tela nova com a anterior e altera apenas o que mudou."
+        },
+        {
+          "p": "Por que itens.push(novo); setItens(itens) é um erro?",
+          "r": "O array continua sendo o mesmo objeto e o React pode não perceber a mudança. Crie sempre um array novo."
+        },
+        {
+          "p": "Por que key={item.id} em vez de key={indice}?",
+          "r": "O id não muda quando a lista é reordenada ou um item sai; com o índice, o React pode reaproveitar o elemento errado."
+        }
+      ]
+    },
+    {
+      "n": 2,
       "titulo": "Componentes, props e estado",
       "objetivo": "Pensar a interface como uma árvore de componentes e entender o fluxo de dados entre eles.",
       "tarefas": [
-        "Criar um projeto com `npm create vite@latest` (template react-ts)",
-        "Dividir uma tela simples em 4 ou 5 componentes",
-        "Passar dados com props e tipá-las com TypeScript",
-        "Controlar um formulário com `useState`",
-        "Entender por que o estado não deve ser alterado diretamente"
+        "Abrir `D:\\Estudo\\react\\crud\\crud-project` e rodar `npm install` e `npm run dev`",
+        "Apagar do `App.jsx` o conteúdo do template (logos, links e seções)",
+        "Criar o componente `ProdutoItem` e passar o produto por props",
+        "Manter a lista de produtos em um `useState` e adicionar produtos por um formulário",
+        "Remover um produto da lista sem alterar o array original"
       ],
       "conceito": {
         "titulo": "Componentes e props",
@@ -23,12 +110,36 @@
           {
             "t": "Componente",
             "f": [
-              { "t": "Função que devolve JSX" },
-              { "t": "Props", "f": [{ "t": "Entram de cima para baixo" }, { "t": "Somente leitura" }] },
-              { "t": "Estado", "f": [{ "t": "Pertence ao componente" }, { "t": "Mudou, a tela atualiza" }] }
+              {
+                "t": "Função que devolve JSX"
+              },
+              {
+                "t": "Props",
+                "f": [
+                  {
+                    "t": "Entram de cima para baixo"
+                  },
+                  {
+                    "t": "Somente leitura"
+                  }
+                ]
+              },
+              {
+                "t": "Estado",
+                "f": [
+                  {
+                    "t": "Pertence ao componente"
+                  },
+                  {
+                    "t": "Mudou, a tela atualiza"
+                  }
+                ]
+              }
             ]
           },
-          { "t": "Composição em vez de herança" }
+          {
+            "t": "Composição em vez de herança"
+          }
         ]
       },
       "perguntas": [
@@ -40,18 +151,39 @@
           "p": "Por que não se altera o estado diretamente?",
           "r": "O React identifica a mudança comparando referências. Se você altera o objeto ou o array original, a referência continua a mesma e o React pode não perceber. Por isso se cria um novo valor, por exemplo com spread, e o entrega ao setter."
         }
-      ]
+      ],
+      "exemplos": [
+        {
+          "titulo": "Lista com componente e estado",
+          "explicacao": "Substitui o template do seu `App.jsx`. O produto desce por props e a função de remover sobe como callback. O `filter` devolve um array novo, sem mexer no original.",
+          "linguagem": "jsx",
+          "codigo": "import { useState } from 'react'\n\nfunction ProdutoItem({ produto, onRemover }) {\n  return (\n    <li>\n      {produto.nome} - R$ {produto.preco.toFixed(2)}\n      <button onClick={() => onRemover(produto.id)}>Remover</button>\n    </li>\n  )\n}\n\nexport default function App() {\n  const [produtos, setProdutos] = useState([\n    { id: 1, nome: 'Teclado', preco: 199.9 },\n    { id: 2, nome: 'Mouse', preco: 89.9 },\n  ])\n\n  function remover(id) {\n    setProdutos(produtos.filter((p) => p.id !== id))\n  }\n\n  return (\n    <ul>\n      {produtos.map((p) => (\n        <ProdutoItem key={p.id} produto={p} onRemover={remover} />\n      ))}\n    </ul>\n  )\n}"
+        },
+        {
+          "titulo": "Formulário controlado para adicionar",
+          "explicacao": "Cada campo tem seu estado, e o `value` do input vem do estado (input controlado). Para adicionar, crie um array novo com o spread.",
+          "linguagem": "jsx",
+          "codigo": "const [nome, setNome] = useState('')\nconst [preco, setPreco] = useState('')\n\nfunction adicionar(e) {\n  e.preventDefault()\n  setProdutos([...produtos, { id: Date.now(), nome, preco: Number(preco) }])\n  setNome('')\n  setPreco('')\n}\n\nreturn (\n  <form onSubmit={adicionar}>\n    <input value={nome} onChange={(e) => setNome(e.target.value)} placeholder=\"Nome\" />\n    <input\n      type=\"number\"\n      step=\"0.01\"\n      value={preco}\n      onChange={(e) => setPreco(e.target.value)}\n      placeholder=\"Preço\"\n    />\n    <button>Adicionar</button>\n  </form>\n)"
+        },
+        {
+          "titulo": "Certo x errado ao alterar estado",
+          "explicacao": "O React compara referências. Se você muda o array original, a referência é a mesma e a tela pode não atualizar.",
+          "linguagem": "jsx",
+          "codigo": "// errado: altera o array que já está no estado\nprodutos.push(novo)\nsetProdutos(produtos)\n\n// certo: cria um array novo\nsetProdutos([...produtos, novo])"
+        }
+      ],
+      "exercicio": "Termine o CRUD em memória no seu `react/crud`: listar, adicionar, editar e remover produtos, com os campos `nome`, `preco` e `estoque` (os mesmos do `ProdutoRequest` do projeto Java).\n\nPronto quando: os 4 funcionam sem recarregar a página e nenhuma função altera o array original."
     },
     {
-      "n": 2,
+      "n": 3,
       "titulo": "Hooks e efeitos",
       "objetivo": "Dominar `useEffect`, `useMemo`, `useRef` e criar hooks próprios.",
       "tarefas": [
-        "Buscar dados de uma API dentro de um `useEffect`",
-        "Tratar os estados de carregando, erro e sucesso",
-        "Limpar um efeito (timer ou listener) no retorno do `useEffect`",
-        "Extrair a lógica repetida para um hook próprio, como `useLocalStorage`",
-        "Entender o array de dependências e o que acontece se ele estiver errado"
+        "Subir a API do `java-crud-observavel` com `docker compose up -d --build`",
+        "Configurar o proxy do Vite para `/api` apontar para `http://localhost:8080` (evita o problema de CORS)",
+        "Fazer login em `/api/v1/auth/login` e guardar o `accessToken`",
+        "Listar produtos com `fetch` dentro de um `useEffect` (a resposta é paginada: os itens vêm em `content`)",
+        "Tratar carregando, erro e lista vazia, e extrair tudo para o hook `useProdutos`"
       ],
       "conceito": {
         "titulo": "useEffect",
@@ -61,10 +193,34 @@
           {
             "t": "useEffect",
             "f": [
-              { "t": "Roda após a renderização" },
-              { "t": "Array de dependências", "f": [{ "t": "Vazio: só na montagem" }, { "t": "Com valores: quando eles mudam" }] },
-              { "t": "Função de limpeza" },
-              { "t": "Usos", "f": [{ "t": "Buscar dados" }, { "t": "Assinaturas e timers" }] }
+              {
+                "t": "Roda após a renderização"
+              },
+              {
+                "t": "Array de dependências",
+                "f": [
+                  {
+                    "t": "Vazio: só na montagem"
+                  },
+                  {
+                    "t": "Com valores: quando eles mudam"
+                  }
+                ]
+              },
+              {
+                "t": "Função de limpeza"
+              },
+              {
+                "t": "Usos",
+                "f": [
+                  {
+                    "t": "Buscar dados"
+                  },
+                  {
+                    "t": "Assinaturas e timers"
+                  }
+                ]
+              }
             ]
           }
         ]
@@ -78,18 +234,39 @@
           "p": "Quando criar um hook próprio?",
           "r": "Quando a mesma lógica com estado ou efeitos aparece em mais de um componente. O hook próprio extrai essa lógica para uma função que começa com `use`, mantendo os componentes focados na interface."
         }
-      ]
+      ],
+      "exemplos": [
+        {
+          "titulo": "Proxy do Vite para a API Java",
+          "explicacao": "O `SecurityConfig` do projeto Java não configura CORS, então o navegador bloquearia a chamada direta de `localhost:5173` para `localhost:8080`. Com o proxy, o navegador fala só com o Vite, e o Vite repassa a requisição.",
+          "linguagem": "js",
+          "codigo": "// vite.config.js\nimport { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\n\nexport default defineConfig({\n  plugins: [react()],\n  server: {\n    proxy: {\n      '/api': 'http://localhost:8080',\n    },\n  },\n})"
+        },
+        {
+          "titulo": "Login e token",
+          "explicacao": "O endpoint é o mesmo do README (`admin` ou `leitor`, com as senhas do seu `.env`). A resposta traz o `accessToken`.",
+          "linguagem": "jsx",
+          "codigo": "async function entrar(username, password) {\n  const r = await fetch('/api/v1/auth/login', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ username, password }),\n  })\n  if (!r.ok) throw new Error('Login inválido')\n  const { accessToken } = await r.json()\n  return accessToken\n}"
+        },
+        {
+          "titulo": "Hook useProdutos",
+          "explicacao": "Busca a primeira página, trata os três estados da tela e cancela a requisição se o componente sair. Se o token mudar, o efeito roda de novo.",
+          "linguagem": "jsx",
+          "codigo": "import { useEffect, useState } from 'react'\n\nexport function useProdutos(token) {\n  const [produtos, setProdutos] = useState([])\n  const [carregando, setCarregando] = useState(true)\n  const [erro, setErro] = useState(null)\n\n  useEffect(() => {\n    const ctrl = new AbortController()\n    fetch('/api/v1/produtos?page=0&size=20', {\n      headers: { Authorization: `Bearer ${token}` },\n      signal: ctrl.signal,\n    })\n      .then((r) => {\n        if (!r.ok) throw new Error(`HTTP ${r.status}`)\n        return r.json()\n      })\n      .then((pagina) => setProdutos(pagina.content))\n      .catch((e) => {\n        if (e.name !== 'AbortError') setErro(e.message)\n      })\n      .finally(() => {\n        if (!ctrl.signal.aborted) setCarregando(false)\n      })\n    return () => ctrl.abort()\n  }, [token])\n\n  return { produtos, carregando, erro }\n}"
+        }
+      ],
+      "exercicio": "Faça a tela de login e a lista funcionarem contra a API Java.\n\nPronto quando: o login com `admin` funciona, a lista paginada aparece na tela e, se o token for inválido (401), o app volta para o login."
     },
     {
-      "n": 3,
+      "n": 4,
       "titulo": "Rotas e dados da API",
       "objetivo": "Organizar telas com rotas e gerenciar dados do servidor de forma consistente.",
       "tarefas": [
-        "Configurar o React Router com 3 rotas e um parâmetro de URL",
-        "Criar uma rota de detalhe que lê o id da URL",
-        "Montar um cliente HTTP centralizado, com a URL base em variável de ambiente",
-        "Experimentar o TanStack Query para cache e recarregamento",
-        "Tratar erros de rede com uma mensagem amigável"
+        "Instalar `react-router-dom` e `@tanstack/react-query`",
+        "Criar as rotas `/login`, `/produtos` e `/produtos/:id`",
+        "Proteger `/produtos`: sem token, redirecionar para `/login`",
+        "Trocar o `useEffect` da lista por um `useQuery`",
+        "Criar e remover produtos com `useMutation` e atualizar a lista depois"
       ],
       "conceito": {
         "titulo": "Estado do servidor x estado da interface",
@@ -99,8 +276,31 @@
           {
             "t": "Dados no front-end",
             "f": [
-              { "t": "Estado da interface", "f": [{ "t": "Modal aberto, aba ativa" }, { "t": "useState" }] },
-              { "t": "Estado do servidor", "f": [{ "t": "Lista de produtos, usuário" }, { "t": "Cache e revalidação" }, { "t": "TanStack Query" }] }
+              {
+                "t": "Estado da interface",
+                "f": [
+                  {
+                    "t": "Modal aberto, aba ativa"
+                  },
+                  {
+                    "t": "useState"
+                  }
+                ]
+              },
+              {
+                "t": "Estado do servidor",
+                "f": [
+                  {
+                    "t": "Lista de produtos, usuário"
+                  },
+                  {
+                    "t": "Cache e revalidação"
+                  },
+                  {
+                    "t": "TanStack Query"
+                  }
+                ]
+              }
             ]
           }
         ]
@@ -114,18 +314,39 @@
           "p": "Onde guardar a URL base da API?",
           "r": "Em variáveis de ambiente, lidas no build (por exemplo `import.meta.env` no Vite). Assim muda por ambiente sem alterar código. Lembre que tudo que vai para o navegador é público, então nunca coloque segredos ali."
         }
-      ]
+      ],
+      "exemplos": [
+        {
+          "titulo": "Rotas com proteção",
+          "explicacao": "Sem token, qualquer tentativa de abrir `/produtos` redireciona para o login.",
+          "linguagem": "jsx",
+          "codigo": "import { Navigate, Route, Routes } from 'react-router-dom'\n\nfunction RotaPrivada({ token, children }) {\n  return token ? children : <Navigate to=\"/login\" replace />\n}\n\nexport default function App() {\n  const [token, setToken] = useState(null)\n\n  return (\n    <Routes>\n      <Route path=\"/login\" element={<Login onEntrar={setToken} />} />\n      <Route\n        path=\"/produtos\"\n        element={<RotaPrivada token={token}><Lista token={token} /></RotaPrivada>}\n      />\n      <Route\n        path=\"/produtos/:id\"\n        element={<RotaPrivada token={token}><Detalhe token={token} /></RotaPrivada>}\n      />\n    </Routes>\n  )\n}"
+        },
+        {
+          "titulo": "Função api() centralizada",
+          "explicacao": "Um lugar só para o token, o cabeçalho e o tratamento de erro. O `DELETE` da API Java devolve 204 sem corpo, por isso o caso especial.",
+          "linguagem": "jsx",
+          "codigo": "export async function api(caminho, token, init = {}) {\n  const r = await fetch(caminho, {\n    ...init,\n    headers: {\n      'Content-Type': 'application/json',\n      Authorization: `Bearer ${token}`,\n      ...init.headers,\n    },\n  })\n  if (r.status === 204) return null\n  if (!r.ok) throw new Error(`HTTP ${r.status}`)\n  return r.json()\n}"
+        },
+        {
+          "titulo": "useQuery e useMutation",
+          "explicacao": "A query guarda a lista em cache. Depois de excluir, `invalidateQueries` manda recarregar. Lembre de envolver o app em `QueryClientProvider`.",
+          "linguagem": "jsx",
+          "codigo": "const queryClient = useQueryClient()\n\nconst { data, isPending, error } = useQuery({\n  queryKey: ['produtos'],\n  queryFn: () => api('/api/v1/produtos?page=0&size=20', token),\n})\n\nconst remover = useMutation({\n  mutationFn: (id) => api(`/api/v1/produtos/${id}`, token, { method: 'DELETE' }),\n  onSuccess: () => queryClient.invalidateQueries({ queryKey: ['produtos'] }),\n})\n\nif (isPending) return <p>Carregando...</p>\nif (error) return <p>Erro: {error.message}</p>\n// data.content é a lista de produtos"
+        }
+      ],
+      "exercicio": "Complete o CRUD pelo React usando a API Java: criar, editar e excluir.\n\nPronto quando: o `admin` faz tudo, e o `leitor` vê a lista mas, ao tentar excluir, a tela mostra uma mensagem clara (a API devolve 403)."
     },
     {
-      "n": 4,
+      "n": 5,
       "titulo": "React Native e Expo",
       "objetivo": "Levar o que aprendeu para o mobile, entendendo o que muda em relação à web.",
       "tarefas": [
-        "Criar um app com `npx create-expo-app`",
-        "Rodar no celular com o Expo Go ou em um emulador",
-        "Trocar `div` e `span` por `View` e `Text` e ver o resultado",
-        "Criar duas telas e navegar entre elas com o Expo Router",
-        "Listar as diferenças entre web e nativo que você encontrou"
+        "Abrir `D:\\Estudo\\ReactNative\\my-first-app` e rodar `npx expo start`",
+        "Corrigir o `FirstComponent`: trocar `<view>` e `<text>` por `View` e `Text` importados de `react-native`",
+        "Testar no navegador com `npx expo start --web`",
+        "Testar no celular físico (depuração USB ligada e `adb devices` mostrando o aparelho)",
+        "Entender a diferença entre Expo Go e development build (`expo-dev-client`), como no AppColaborador"
       ],
       "conceito": {
         "titulo": "Componentes nativos",
@@ -135,9 +356,36 @@
           {
             "t": "React Native",
             "f": [
-              { "t": "Mesmo React", "f": [{ "t": "Componentes, props, hooks" }] },
-              { "t": "Muda a base", "f": [{ "t": "View, Text, Pressable em vez de HTML" }, { "t": "Sem CSS: StyleSheet" }] },
-              { "t": "Expo", "f": [{ "t": "Ferramentas e bibliotecas prontas" }, { "t": "Expo Router para navegação" }] }
+              {
+                "t": "Mesmo React",
+                "f": [
+                  {
+                    "t": "Componentes, props, hooks"
+                  }
+                ]
+              },
+              {
+                "t": "Muda a base",
+                "f": [
+                  {
+                    "t": "View, Text, Pressable em vez de HTML"
+                  },
+                  {
+                    "t": "Sem CSS: StyleSheet"
+                  }
+                ]
+              },
+              {
+                "t": "Expo",
+                "f": [
+                  {
+                    "t": "Ferramentas e bibliotecas prontas"
+                  },
+                  {
+                    "t": "Expo Router para navegação"
+                  }
+                ]
+              }
             ]
           }
         ]
@@ -150,19 +398,44 @@
         {
           "p": "Por que não existe `div` ou CSS comum no React Native?",
           "r": "Porque a interface é desenhada com componentes nativos do sistema, não com o navegador. Os estilos são objetos JavaScript (`StyleSheet`) que usam um subconjunto de propriedades do Flexbox, com direção de coluna por padrão."
+        },
+        {
+          "p": "Quando preciso de um development build em vez do Expo Go?",
+          "r": "Quando o app usa um módulo nativo que não vem no Expo Go ou precisa de configuração nativa própria. O development build é o seu próprio app com o `expo-dev-client`, e você instala nele os módulos que quiser."
         }
-      ]
+      ],
+      "exemplos": [
+        {
+          "titulo": "Corrigindo o FirstComponent",
+          "explicacao": "No seu `my-first-app`, o componente usa `<view>` e `<text>` em minúsculas. No React Native os componentes são `View` e `Text`, importados de `react-native`. Em minúsculas, o React os trata como elementos HTML e dá erro.",
+          "linguagem": "tsx",
+          "codigo": "import { View, Text, StyleSheet } from \"react-native\";\n\nexport const FirstComponent = () => {\n  return (\n    <View style={styles.container}>\n      <Text style={styles.titulo}>Hello, World!</Text>\n    </View>\n  );\n};\n\nconst styles = StyleSheet.create({\n  container: { padding: 16 },\n  titulo: { fontSize: 24, fontWeight: \"600\" },\n});"
+        },
+        {
+          "titulo": "Comandos do dia a dia",
+          "explicacao": "Para rodar na web, o Expo precisa de três pacotes extras. Módulos nativos (câmera, biometria, armazenamento seguro) não funcionam na web.",
+          "linguagem": "bash",
+          "codigo": "npx expo start            # no terminal: 'a' abre no Android, 'w' na web\nnpx expo start -c         # limpa o cache do Metro\n\nnpx expo install react-dom react-native-web @expo/metro-runtime   # para rodar na web\n\nadb devices               # o celular deve aparecer como 'device'\nnpx expo run:android      # development build (precisa do Android SDK)"
+        },
+        {
+          "titulo": "Expo Go x development build",
+          "explicacao": "O AppColaborador usa development build porque precisa de módulos nativos além dos que o Expo Go traz.",
+          "linguagem": "texto",
+          "codigo": "Expo Go\n  app pronto da loja, só tem os módulos nativos que já vêm nele\n  bom para começar e testar ideias rápido\n\nDevelopment build (expo-dev-client)\n  seu próprio app, com os módulos nativos que você instalar\n  gerado com `npx expo run:android` ou pelo EAS Build"
+        }
+      ],
+      "exercicio": "Corrija o `FirstComponent` e abra o app em dois lugares: no navegador e no seu celular.\n\nPronto quando: aparece 'Hello, World!' formatado nos dois, e você consegue explicar por que `<view>` em minúsculas falhava."
     },
     {
-      "n": 5,
+      "n": 6,
       "titulo": "Estilo e listas no mobile",
       "objetivo": "Construir telas responsivas e listas eficientes.",
       "tarefas": [
-        "Montar uma tela com Flexbox (coluna, linha, espaçamento)",
-        "Renderizar uma lista longa com `FlatList`",
-        "Usar `keyExtractor` e `renderItem` corretamente",
-        "Adicionar puxar para atualizar e estado de lista vazia",
-        "Testar a tela em um celular pequeno e em um grande"
+        "Criar a tela de lista de produtos com `FlatList`",
+        "Apontar o app para a API Java: usar `adb reverse tcp:8080 tcp:8080` com o celular no USB",
+        "Fazer login e guardar o token em memória (na semana 6 vai para o SecureStore)",
+        "Estilizar com `StyleSheet` e Flexbox",
+        "Adicionar puxar para atualizar e uma mensagem para lista vazia"
       ],
       "conceito": {
         "titulo": "FlatList e virtualização",
@@ -172,8 +445,23 @@
           {
             "t": "Listas",
             "f": [
-              { "t": "ScrollView: renderiza tudo" },
-              { "t": "FlatList: renderiza o que aparece", "f": [{ "t": "data e renderItem" }, { "t": "keyExtractor" }, { "t": "Menos memória" }] }
+              {
+                "t": "ScrollView: renderiza tudo"
+              },
+              {
+                "t": "FlatList: renderiza o que aparece",
+                "f": [
+                  {
+                    "t": "data e renderItem"
+                  },
+                  {
+                    "t": "keyExtractor"
+                  },
+                  {
+                    "t": "Menos memória"
+                  }
+                ]
+              }
             ]
           }
         ]
@@ -186,19 +474,44 @@
         {
           "p": "Para que serve o `keyExtractor`?",
           "r": "Ele informa uma chave estável e única para cada item. Com isso o React identifica corretamente quais itens mudaram, evitando renderizações desnecessárias e comportamento estranho ao reordenar ou remover itens."
+        },
+        {
+          "p": "Por que o `localhost` do app não encontra a API que roda no meu PC?",
+          "r": "Porque no celular `localhost` é o próprio aparelho. Opções: `adb reverse` (celular no USB), o endereço `10.0.2.2` no emulador Android, ou o IP do PC na rede, se a API aceitar conexões de fora do PC."
         }
-      ]
+      ],
+      "exemplos": [
+        {
+          "titulo": "Fazer o celular enxergar a API do seu PC",
+          "explicacao": "No celular, `localhost` é o próprio celular. A API do projeto Java escuta só em `127.0.0.1` do PC (o `compose.yaml` faz isso de propósito). O `adb reverse` encaminha a porta pelo cabo USB. No emulador Android, o endereço do PC é `10.0.2.2`.",
+          "linguagem": "bash",
+          "codigo": "adb devices\nadb reverse tcp:8080 tcp:8080\n\n# agora, no app do celular:  http://localhost:8080/api/v1/produtos"
+        },
+        {
+          "titulo": "FlatList com tudo que importa",
+          "explicacao": "Só os itens visíveis são renderizados. O `keyExtractor` dá uma chave estável a cada item, e `onRefresh` liga o puxar para atualizar.",
+          "linguagem": "tsx",
+          "codigo": "<FlatList\n  data={produtos}\n  keyExtractor={(p) => p.id}\n  renderItem={({ item }) => (\n    <View style={styles.linha}>\n      <Text style={styles.nome}>{item.nome}</Text>\n      <Text>R$ {item.preco.toFixed(2)}</Text>\n    </View>\n  )}\n  ListEmptyComponent={<Text>Nenhum produto cadastrado.</Text>}\n  refreshing={carregando}\n  onRefresh={recarregar}\n/>"
+        },
+        {
+          "titulo": "Flexbox no React Native",
+          "explicacao": "A direção padrão é coluna (na web é linha). Aqui, uma linha com o nome à esquerda e o preço à direita.",
+          "linguagem": "tsx",
+          "codigo": "const styles = StyleSheet.create({\n  linha: {\n    flexDirection: \"row\",\n    justifyContent: \"space-between\",\n    alignItems: \"center\",\n    padding: 12,\n    borderBottomWidth: StyleSheet.hairlineWidth,\n  },\n  nome: { fontSize: 16, fontWeight: \"500\" },\n});"
+        }
+      ],
+      "exercicio": "Monte no celular a lista de produtos da mesma API Java.\n\nPronto quando: a lista rola sem travar, puxa para atualizar e mostra uma mensagem quando estiver vazia."
     },
     {
-      "n": 6,
+      "n": 7,
       "titulo": "Autenticação, dados locais e build",
       "objetivo": "Fechar o ciclo: logar na API, guardar o token com segurança e gerar o app.",
       "tarefas": [
-        "Implementar a tela de login chamando a API",
+        "Criar a tela de login chamando a API Java",
         "Guardar o token com `expo-secure-store`",
-        "Enviar o token no cabeçalho Authorization das requisições",
-        "Tratar a expiração do token e voltar para o login",
-        "Gerar um build de teste com o EAS Build"
+        "Mandar o token no cabeçalho `Authorization` e voltar ao login em caso de 401",
+        "Configurar o `eas.json` com os perfis `development`, `preview` e `production`",
+        "Gerar o APK de homologação com `eas build -p android --profile preview`"
       ],
       "conceito": {
         "titulo": "Armazenamento seguro de token",
@@ -208,12 +521,28 @@
           {
             "t": "Dados no dispositivo",
             "f": [
-              { "t": "AsyncStorage: dados comuns" },
-              { "t": "SecureStore: segredos", "f": [{ "t": "Tokens" }, { "t": "Keychain e Keystore" }] },
-              { "t": "Nunca guardar senha em texto puro" }
+              {
+                "t": "AsyncStorage: dados comuns"
+              },
+              {
+                "t": "SecureStore: segredos",
+                "f": [
+                  {
+                    "t": "Tokens"
+                  },
+                  {
+                    "t": "Keychain e Keystore"
+                  }
+                ]
+              },
+              {
+                "t": "Nunca guardar senha em texto puro"
+              }
             ]
           },
-          { "t": "Build com EAS" }
+          {
+            "t": "Build com EAS"
+          }
         ]
       },
       "perguntas": [
@@ -225,7 +554,28 @@
           "p": "O que fazer quando a API devolve 401 por token expirado?",
           "r": "Interceptar a resposta, tentar renovar o token (se houver refresh token) e repetir a requisição. Se não for possível renovar, limpar o token guardado e levar o usuário para a tela de login."
         }
-      ]
+      ],
+      "exemplos": [
+        {
+          "titulo": "Guardar e usar o token com SecureStore",
+          "explicacao": "O SecureStore usa o armazenamento seguro do sistema (Keychain no iOS, Keystore no Android). Não use `AsyncStorage` para tokens.",
+          "linguagem": "tsx",
+          "codigo": "import * as SecureStore from \"expo-secure-store\";\n\nexport async function entrar(username: string, password: string) {\n  const r = await fetch(`${API_URL}/api/v1/auth/login`, {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ username, password }),\n  });\n  if (!r.ok) throw new Error(\"Login inválido\");\n  const { accessToken } = await r.json();\n  await SecureStore.setItemAsync(\"token\", accessToken);\n}\n\nexport async function api(caminho: string, init: RequestInit = {}) {\n  const token = await SecureStore.getItemAsync(\"token\");\n  const r = await fetch(`${API_URL}${caminho}`, {\n    ...init,\n    headers: { ...init.headers, Authorization: `Bearer ${token}` },\n  });\n  if (r.status === 401) {\n    await SecureStore.deleteItemAsync(\"token\");\n    router.replace(\"/login\");\n  }\n  return r;\n}"
+        },
+        {
+          "titulo": "eas.json com perfil de homologação",
+          "explicacao": "O perfil `preview` gera um `.apk` instalável direto no celular, sem a Play Store. O `production` gera `.aab`, que é o formato da loja. A URL da API de homologação vai em `env` dentro do perfil.",
+          "linguagem": "json",
+          "codigo": "{\n  \"build\": {\n    \"development\": {\n      \"developmentClient\": true,\n      \"distribution\": \"internal\"\n    },\n    \"preview\": {\n      \"distribution\": \"internal\",\n      \"android\": { \"buildType\": \"apk\" },\n      \"env\": { \"API_URL\": \"https://hml.seudominio.com.br\" }\n    },\n    \"production\": {}\n  }\n}"
+        },
+        {
+          "titulo": "Gerar e distribuir",
+          "explicacao": "No iOS, o caminho mais prático é enviar para o App Store Connect e distribuir pelo TestFlight.",
+          "linguagem": "bash",
+          "codigo": "npm install -g eas-cli\neas login\neas build:configure\n\neas build -p android --profile preview     # gera o .apk de homologação\n\neas build -p ios --profile production      # build para iOS\neas submit -p ios                          # envia ao App Store Connect (TestFlight)"
+        }
+      ],
+      "exercicio": "Gere o APK de homologação do seu app e instale no celular.\n\nPronto quando: o app abre com a tela de login, guarda o token no SecureStore e usa a URL da API definida no perfil `preview`."
     }
   ]
 }

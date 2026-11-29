@@ -204,3 +204,15 @@ a {
 .pergunta p { margin: 8px 0 0; color: var(--texto-2); }
 
 .rodape-nav { display: flex; justify-content: space-between; margin: 20px 0 40px; }
+
+/* Na prática: exemplos e exercício */
+.exemplo { margin: 0 0 16px; }
+.exemplo-titulo { font-weight: 600; margin: 0 0 2px; }
+.codigo-topo { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.codigo {
+  margin: 4px 0 0; padding: 12px 14px; overflow-x: auto;
+  background: var(--code-bg, #14201f); color: var(--code-fg, #dce8e5);
+  border-radius: 8px; font: 13px/1.55 ui-monospace, Consolas, monospace; white-space: pre;
+}
+.codigo code { background: none; padding: 0; color: inherit; }
+.bloco.destaque { border-left: 3px solid var(--accent, #2746c7); padding-left: 14px; white-space: pre-line; }

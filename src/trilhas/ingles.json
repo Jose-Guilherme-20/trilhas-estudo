@@ -1,156 +1,822 @@
 {
   "id": "ingles",
   "titulo": "Inglês técnico",
-  "subtitulo": "Fase 1 de imersão: leitura, escuta e primeira fala · 4 semanas",
+  "subtitulo": "Baseada no seu Roteiro de inglês · Fase 1 (A2 → B1) · 12 semanas · 30 min/dia",
   "sigla": "EN",
   "semanas": [
     {
       "n": 1,
-      "titulo": "Ler documentação",
-      "objetivo": "Criar o hábito de ler documentação técnica em inglês sem traduzir tudo.",
+      "titulo": "Quem sou eu",
+      "objetivo": "Se apresentar em 1 minuto, sem olhar o texto. Segue o roteiro de 12 semanas (A2 → B1), 30 min por dia.",
       "tarefas": [
-        "Ler 20 minutos por dia da documentação do seu stack (Microsoft Learn ou Spring)",
-        "Anotar 5 termos novos por dia em um caderno ou planilha",
-        "Trocar o idioma da IDE e das ferramentas para inglês",
-        "Ler um README de um projeto open source popular",
-        "Resumir em duas frases, em inglês, o que leu na semana"
+        "Seg a Sex (30 min): ler/escutar o barril de conteúdos, 1 trecho de shadowing e 10 cartões de sentence mining no Anki",
+        "Sáb (30 min): revisar os cartões e gravar a fala do tema",
+        "Dom (15 min): revisão leve e tempos mortos (áudio no trajeto)",
+        "Micro-hábito diário: 5 frases em voz alta no fim do dia"
       ],
       "conceito": {
-        "titulo": "Leitura de fontes primárias",
-        "analogia": "Na Pedagogia, ler o texto original de um autor é diferente de ler um resumo sobre ele. Você capta nuances que a tradução perde. Ler a documentação oficial em inglês é a mesma ideia: é a fonte primária, atualizada primeiro e com os termos exatos que a comunidade usa.",
-        "cotidiano": "Assistir ao jogo ao vivo é diferente de ler a notícia do dia seguinte. A documentação original é o jogo ao vivo.",
+        "titulo": "Verb to be + present simple",
+        "analogia": "Aprender inglês pelo Natural Method é como a criança aprendendo a língua da casa: muito input compreensível antes de cobrar fala, e gramática como etiqueta posterior. Use am/is/are para identidade (I’m a developer) e o present simple para fatos e rotina (I work with C#). Na 3ª pessoa, o verbo ganha -s.",
+        "cotidiano": "Ao ouvir uma série legendada no inglês, você começa a reconhecer frases inteiras antes de saber analisá-las. É esse reconhecimento que vira fala.",
         "mapa": [
           {
-            "t": "Leitura técnica",
+            "t": "Quem sou eu",
             "f": [
-              { "t": "Estratégia", "f": [{ "t": "Ler pelo contexto antes de consultar o dicionário" }, { "t": "Foco em verbos e substantivos-chave" }] },
-              { "t": "Vocabulário", "f": [{ "t": "5 termos por dia" }, { "t": "Revisar ao fim da semana" }] },
-              { "t": "Ambiente", "f": [{ "t": "IDE e ferramentas em inglês" }] }
+              {
+                "t": "Meta",
+                "f": [
+                  {
+                    "t": "Se apresentar em 1 minuto, sem olhar o texto."
+                  }
+                ]
+              },
+              {
+                "t": "Gramática",
+                "f": [
+                  {
+                    "t": "Verb to be + present simple"
+                  }
+                ]
+              },
+              {
+                "t": "Método",
+                "f": [
+                  {
+                    "t": "Input compreensível"
+                  },
+                  {
+                    "t": "Shadowing"
+                  },
+                  {
+                    "t": "Sentence mining e Anki"
+                  }
+                ]
+              }
             ]
           }
         ]
       },
+      "exemplos": [
+        {
+          "titulo": "Frases-modelo",
+          "explicacao": "Leia em voz alta e copie para o Anki como cartões de uma frase.",
+          "linguagem": "texto",
+          "codigo": "I’m a .NET developer from Brazil.\nI work with C#, Angular and Azure.\nMy brother plays soccer on weekends.\n\nErro comum: “I have 25 years” → I’m 25 years old."
+        }
+      ],
+      "exercicio": "Grave em áudio 3 frases suas usando verb to be + present simple.\n\nPronto quando: você fala as 3 frases sem olhar o texto e cria 10 cartões de sentence mining da semana.",
       "perguntas": [
         {
-          "p": "How would you describe your current role in two sentences?",
-          "r": "Exemplo de resposta: I'm a .NET backend developer with about four years of experience. I build and maintain APIs and automations, and I focus on performance and reliability. Adapte com o seu cargo e projeto atual."
-        },
-        {
-          "p": "What does the word 'deprecated' mean in documentation?",
-          "r": "It means a feature still works but is discouraged and may be removed in a future version, so you should migrate to the recommended alternative. Em português: obsoleto, em processo de descontinuação."
+          "p": "Qual o erro comum em \"Verb to be + present simple\"?",
+          "r": "Erro comum: “I have 25 years” → I’m 25 years old."
         }
       ]
     },
     {
       "n": 2,
-      "titulo": "Escuta técnica",
-      "objetivo": "Treinar o ouvido com conteúdo técnico em inglês, com legendas.",
+      "titulo": "Rotina e trabalho",
+      "objetivo": "Descrever seu dia e seu trabalho. Segue o roteiro de 12 semanas (A2 → B1), 30 min por dia.",
       "tarefas": [
-        "Assistir a 2 vídeos técnicos curtos por dia com legenda em inglês (por exemplo Fireship)",
-        "Ouvir 1 episódio de podcast técnico na semana (Syntax, .NET Rocks)",
-        "Repetir em voz alta 3 frases que ouviu (shadowing)",
-        "Anotar expressões comuns de dev (e.g. 'under the hood', 'out of the box')",
-        "Escrever 3 linhas em inglês sobre o que aprendeu"
+        "Seg a Sex (30 min): ler/escutar o barril de conteúdos, 1 trecho de shadowing e 10 cartões de sentence mining no Anki",
+        "Sáb (30 min): revisar os cartões e gravar a fala do tema",
+        "Dom (15 min): revisão leve e tempos mortos (áudio no trajeto)",
+        "Micro-hábito diário: 5 frases em voz alta no fim do dia"
       ],
       "conceito": {
-        "titulo": "Input compreensível",
-        "analogia": "Na alfabetização, a criança aprende melhor quando o material está um passo acima do que ela já domina, nem fácil demais nem impossível. Para escuta em inglês é igual: conteúdo técnico que você já conhece o assunto, porque o contexto ajuda a entender as palavras novas.",
-        "cotidiano": "Ouvir uma explicação de um tema que você domina, como APIs, em inglês, é mais fácil do que ouvir uma conversa sobre um assunto desconhecido.",
+        "titulo": "Present simple: perguntas e negativas",
+        "analogia": "Aprender inglês pelo Natural Method é como a criança aprendendo a língua da casa: muito input compreensível antes de cobrar fala, e gramática como etiqueta posterior. Use do/does para perguntar e don’t/doesn’t para negar, com o verbo sem -s.",
+        "cotidiano": "Ao ouvir uma série legendada no inglês, você começa a reconhecer frases inteiras antes de saber analisá-las. É esse reconhecimento que vira fala.",
         "mapa": [
           {
-            "t": "Escuta",
+            "t": "Rotina e trabalho",
             "f": [
-              { "t": "Com legenda em inglês no começo" },
-              { "t": "Assuntos que você já conhece" },
-              { "t": "Shadowing", "f": [{ "t": "Repetir logo após ouvir" }] }
+              {
+                "t": "Meta",
+                "f": [
+                  {
+                    "t": "Descrever seu dia e seu trabalho."
+                  }
+                ]
+              },
+              {
+                "t": "Gramática",
+                "f": [
+                  {
+                    "t": "Present simple: perguntas e negativas"
+                  }
+                ]
+              },
+              {
+                "t": "Método",
+                "f": [
+                  {
+                    "t": "Input compreensível"
+                  },
+                  {
+                    "t": "Shadowing"
+                  },
+                  {
+                    "t": "Sentence mining e Anki"
+                  }
+                ]
+              }
             ]
           }
         ]
       },
+      "exemplos": [
+        {
+          "titulo": "Frases-modelo",
+          "explicacao": "Leia em voz alta e copie para o Anki como cartões de uma frase.",
+          "linguagem": "texto",
+          "codigo": "Do you work remotely?\nI don’t use Java at work.\nShe doesn’t speak Spanish.\n\nErro comum: “She doesn’t works” → She doesn’t work."
+        }
+      ],
+      "exercicio": "Grave em áudio 3 frases suas usando present simple: perguntas e negativas.\n\nPronto quando: você fala as 3 frases sem olhar o texto e cria 10 cartões de sentence mining da semana.",
       "perguntas": [
         {
-          "p": "What does 'under the hood' mean?",
-          "r": "It refers to how something works internally, behind the visible interface. Example: Under the hood, the framework uses dependency injection. Em português: nos bastidores."
-        },
-        {
-          "p": "How do you ask someone to repeat or clarify something politely?",
-          "r": "Could you say that again, please? / Sorry, could you clarify what you mean by...? / Just to make sure I understood, you're saying that... Essas frases funcionam bem em reuniões e entrevistas."
+          "p": "Qual o erro comum em \"Present simple: perguntas e negativas\"?",
+          "r": "Erro comum: “She doesn’t works” → She doesn’t work."
         }
       ]
     },
     {
       "n": 3,
-      "titulo": "Falar do seu trabalho",
-      "objetivo": "Perder o medo de falar, descrevendo seus projetos reais em voz alta.",
+      "titulo": "Passado: o que eu fiz",
+      "objetivo": "Contar o que fez ontem e no último projeto. Segue o roteiro de 12 semanas (A2 → B1), 30 min por dia.",
       "tarefas": [
-        "Gravar um áudio de 1 minuto respondendo: What are you working on right now?",
-        "Ouvir a gravação e anotar 3 pontos para melhorar",
-        "Gravar de novo com as correções",
-        "Descrever em inglês a arquitetura de um projeto seu",
-        "Praticar com uma IA ou com um colega em uma conversa de 10 minutos"
+        "Seg a Sex (30 min): ler/escutar o barril de conteúdos, 1 trecho de shadowing e 10 cartões de sentence mining no Anki",
+        "Sáb (30 min): revisar os cartões e gravar a fala do tema",
+        "Dom (15 min): revisão leve e tempos mortos (áudio no trajeto)",
+        "Micro-hábito diário: 5 frases em voz alta no fim do dia"
       ],
       "conceito": {
-        "titulo": "Prática de fala com feedback",
-        "analogia": "O professor que dá feedback formativo ajuda o aluno a melhorar durante o processo, não só na nota final. Gravar a si mesmo e ouvir é um feedback formativo feito por você: você vê o erro enquanto ainda dá tempo de corrigir.",
-        "cotidiano": "O jogador que assiste ao vídeo do próprio jogo percebe falhas que não notou na hora. Sua gravação é esse vídeo.",
+        "titulo": "Past simple",
+        "analogia": "Aprender inglês pelo Natural Method é como a criança aprendendo a língua da casa: muito input compreensível antes de cobrar fala, e gramática como etiqueta posterior. Verbos regulares ganham -ed; os irregulares precisam ser decorados. Perguntas e negativas usam did/didn’t com o verbo base.",
+        "cotidiano": "Ao ouvir uma série legendada no inglês, você começa a reconhecer frases inteiras antes de saber analisá-las. É esse reconhecimento que vira fala.",
         "mapa": [
           {
-            "t": "Fala",
+            "t": "Passado: o que eu fiz",
             "f": [
-              { "t": "Gravar", "f": [{ "t": "1 minuto sobre o seu trabalho" }] },
-              { "t": "Ouvir e anotar melhorias" },
-              { "t": "Regravar" },
-              { "t": "Conversar com alguém ou com uma IA" }
+              {
+                "t": "Meta",
+                "f": [
+                  {
+                    "t": "Contar o que fez ontem e no último projeto."
+                  }
+                ]
+              },
+              {
+                "t": "Gramática",
+                "f": [
+                  {
+                    "t": "Past simple"
+                  }
+                ]
+              },
+              {
+                "t": "Método",
+                "f": [
+                  {
+                    "t": "Input compreensível"
+                  },
+                  {
+                    "t": "Shadowing"
+                  },
+                  {
+                    "t": "Sentence mining e Anki"
+                  }
+                ]
+              }
             ]
-          },
-          { "t": "Estrutura de resposta: contexto, ação, resultado" }
+          }
         ]
       },
+      "exemplos": [
+        {
+          "titulo": "Frases-modelo",
+          "explicacao": "Leia em voz alta e copie para o Anki como cartões de uma frase.",
+          "linguagem": "texto",
+          "codigo": "I fixed a bug yesterday.\nWe deployed on Friday.\nDid you finish the task?\n\nErro comum: “I didn’t went” → I didn’t go."
+        }
+      ],
+      "exercicio": "Grave em áudio 3 frases suas usando past simple.\n\nPronto quando: você fala as 3 frases sem olhar o texto e cria 10 cartões de sentence mining da semana.",
       "perguntas": [
         {
-          "p": "Tell me about a project you worked on.",
-          "r": "Exemplo de estrutura: Context: I worked on a commissions platform for an insurance company. Action: I optimized a daily routine that processed millions of rows, using bulk operations and better indexes. Result: we improved performance by about 30%. Use contexto, ação e resultado, e troque pelos seus dados."
-        },
-        {
-          "p": "What technologies do you use daily?",
-          "r": "Exemplo: I mainly work with C# and .NET, ASP.NET Core and SQL Server. I also use Docker and Azure DevOps, and I have experience with Angular and React on the front end. Ajuste para o seu stack."
+          "p": "Qual o erro comum em \"Past simple\"?",
+          "r": "Erro comum: “I didn’t went” → I didn’t go."
         }
       ]
     },
     {
       "n": 4,
-      "titulo": "Explicar problemas",
-      "objetivo": "Aprender a relatar um bug, um impedimento e o andamento do trabalho em inglês.",
+      "titulo": "Planos e futuro",
+      "objetivo": "Falar do que vai fazer e de metas. Segue o roteiro de 12 semanas (A2 → B1), 30 min por dia.",
       "tarefas": [
-        "Escrever 3 mensagens de commit em inglês no formato imperativo",
-        "Escrever a descrição de um pull request em inglês",
-        "Preparar um stand-up em inglês: yesterday, today, blockers",
-        "Explicar em voz alta um bug que você resolveu, passo a passo",
-        "Fazer uma simulação de entrevista de 15 minutos"
+        "Seg a Sex (30 min): ler/escutar o barril de conteúdos, 1 trecho de shadowing e 10 cartões de sentence mining no Anki",
+        "Sáb (30 min): revisar os cartões e gravar a fala do tema",
+        "Dom (15 min): revisão leve e tempos mortos (áudio no trajeto)",
+        "Micro-hábito diário: 5 frases em voz alta no fim do dia"
       ],
       "conceito": {
-        "titulo": "Comunicação objetiva no trabalho",
-        "analogia": "Um bom relatório pedagógico é claro e organizado: situação, o que foi feito e próximos passos. Um relato técnico em inglês segue a mesma lógica, e frases curtas e diretas valem mais do que frases longas e complicadas.",
-        "cotidiano": "Ao pedir uma informação por mensagem para a equipe, quem escreve o contexto, o problema e o que já tentou recebe resposta mais rápida.",
+        "titulo": "Will, going to e present continuous",
+        "analogia": "Aprender inglês pelo Natural Method é como a criança aprendendo a língua da casa: muito input compreensível antes de cobrar fala, e gramática como etiqueta posterior. Going to para planos já decididos, will para decisões na hora e promessas, present continuous para combinados próximos.",
+        "cotidiano": "Ao ouvir uma série legendada no inglês, você começa a reconhecer frases inteiras antes de saber analisá-las. É esse reconhecimento que vira fala.",
         "mapa": [
           {
-            "t": "Relato técnico",
+            "t": "Planos e futuro",
             "f": [
-              { "t": "Stand-up", "f": [{ "t": "Yesterday" }, { "t": "Today" }, { "t": "Blockers" }] },
-              { "t": "Commit", "f": [{ "t": "Verbo no imperativo: Fix, Add, Remove" }] },
-              { "t": "Bug", "f": [{ "t": "Context, problem, what I tried, next step" }] }
+              {
+                "t": "Meta",
+                "f": [
+                  {
+                    "t": "Falar do que vai fazer e de metas."
+                  }
+                ]
+              },
+              {
+                "t": "Gramática",
+                "f": [
+                  {
+                    "t": "Will, going to e present continuous"
+                  }
+                ]
+              },
+              {
+                "t": "Método",
+                "f": [
+                  {
+                    "t": "Input compreensível"
+                  },
+                  {
+                    "t": "Shadowing"
+                  },
+                  {
+                    "t": "Sentence mining e Anki"
+                  }
+                ]
+              }
             ]
           }
         ]
       },
+      "exemplos": [
+        {
+          "titulo": "Frases-modelo",
+          "explicacao": "Leia em voz alta e copie para o Anki como cartões de uma frase.",
+          "linguagem": "texto",
+          "codigo": "I’m going to study English every day.\nI’ll check the logs.\nWe’re meeting at 3 p.m.\n\nErro comum: “I will to go” → I will go."
+        }
+      ],
+      "exercicio": "Grave em áudio 3 frases suas usando will, going to e present continuous.\n\nPronto quando: você fala as 3 frases sem olhar o texto e cria 10 cartões de sentence mining da semana.",
       "perguntas": [
         {
-          "p": "How would you report a blocker in a stand-up?",
-          "r": "Exemplo: I'm blocked on the deployment because I don't have access to the staging environment. I've already asked the infrastructure team, and I'll follow up this afternoon. Diga o bloqueio, o que já tentou e o próximo passo."
-        },
+          "p": "Qual o erro comum em \"Will, going to e present continuous\"?",
+          "r": "Erro comum: “I will to go” → I will go."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "titulo": "Preposições I: tempo e lugar",
+      "objetivo": "Usar in, on e at com segurança. Segue o roteiro de 12 semanas (A2 → B1), 30 min por dia.",
+      "tarefas": [
+        "Seg a Sex (30 min): ler/escutar o barril de conteúdos, 1 trecho de shadowing e 10 cartões de sentence mining no Anki",
+        "Sáb (30 min): revisar os cartões e gravar a fala do tema",
+        "Dom (15 min): revisão leve e tempos mortos (áudio no trajeto)",
+        "Micro-hábito diário: 5 frases em voz alta no fim do dia"
+      ],
+      "conceito": {
+        "titulo": "Preposições de tempo e lugar",
+        "analogia": "Aprender inglês pelo Natural Method é como a criança aprendendo a língua da casa: muito input compreensível antes de cobrar fala, e gramática como etiqueta posterior. At para pontos (at 9, at work), on para dias e superfícies (on Monday), in para períodos e espaços amplos (in May, in Brazil).",
+        "cotidiano": "Ao ouvir uma série legendada no inglês, você começa a reconhecer frases inteiras antes de saber analisá-las. É esse reconhecimento que vira fala.",
+        "mapa": [
+          {
+            "t": "Preposições I: tempo e lugar",
+            "f": [
+              {
+                "t": "Meta",
+                "f": [
+                  {
+                    "t": "Usar in, on e at com segurança."
+                  }
+                ]
+              },
+              {
+                "t": "Gramática",
+                "f": [
+                  {
+                    "t": "Preposições de tempo e lugar"
+                  }
+                ]
+              },
+              {
+                "t": "Método",
+                "f": [
+                  {
+                    "t": "Input compreensível"
+                  },
+                  {
+                    "t": "Shadowing"
+                  },
+                  {
+                    "t": "Sentence mining e Anki"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exemplos": [
         {
-          "p": "What is a good commit message in English?",
-          "r": "Short, in the imperative mood, and specific. Example: Fix null reference when the SSO token is missing. Evite mensagens vagas como 'fix' ou 'changes'."
+          "titulo": "Frases-modelo",
+          "explicacao": "Leia em voz alta e copie para o Anki como cartões de uma frase.",
+          "linguagem": "texto",
+          "codigo": "I work at 9 a.m.\nThe meeting is on Monday.\nI live in Goiás.\n\nErro comum: “I work in Monday” → on Monday."
+        }
+      ],
+      "exercicio": "Grave em áudio 3 frases suas usando preposições de tempo e lugar.\n\nPronto quando: você fala as 3 frases sem olhar o texto e cria 10 cartões de sentence mining da semana.",
+      "perguntas": [
+        {
+          "p": "Qual o erro comum em \"Preposições de tempo e lugar\"?",
+          "r": "Erro comum: “I work in Monday” → on Monday."
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "titulo": "Preposições II: com verbos",
+      "objetivo": "Acertar as preposições que mais confundem. Segue o roteiro de 12 semanas (A2 → B1), 30 min por dia.",
+      "tarefas": [
+        "Seg a Sex (30 min): ler/escutar o barril de conteúdos, 1 trecho de shadowing e 10 cartões de sentence mining no Anki",
+        "Sáb (30 min): revisar os cartões e gravar a fala do tema",
+        "Dom (15 min): revisão leve e tempos mortos (áudio no trajeto)",
+        "Micro-hábito diário: 5 frases em voz alta no fim do dia"
+      ],
+      "conceito": {
+        "titulo": "Verbo + preposição",
+        "analogia": "Aprender inglês pelo Natural Method é como a criança aprendendo a língua da casa: muito input compreensível antes de cobrar fala, e gramática como etiqueta posterior. Muitos verbos pedem uma preposição fixa: depend on, listen to, good at, interested in, responsible for.",
+        "cotidiano": "Ao ouvir uma série legendada no inglês, você começa a reconhecer frases inteiras antes de saber analisá-las. É esse reconhecimento que vira fala.",
+        "mapa": [
+          {
+            "t": "Preposições II: com verbos",
+            "f": [
+              {
+                "t": "Meta",
+                "f": [
+                  {
+                    "t": "Acertar as preposições que mais confundem."
+                  }
+                ]
+              },
+              {
+                "t": "Gramática",
+                "f": [
+                  {
+                    "t": "Verbo + preposição"
+                  }
+                ]
+              },
+              {
+                "t": "Método",
+                "f": [
+                  {
+                    "t": "Input compreensível"
+                  },
+                  {
+                    "t": "Shadowing"
+                  },
+                  {
+                    "t": "Sentence mining e Anki"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exemplos": [
+        {
+          "titulo": "Frases-modelo",
+          "explicacao": "Leia em voz alta e copie para o Anki como cartões de uma frase.",
+          "linguagem": "texto",
+          "codigo": "It depends on the context.\nI’m interested in remote jobs.\nShe’s responsible for the API.\n\nErro comum: “depend of” → depend on."
+        }
+      ],
+      "exercicio": "Grave em áudio 3 frases suas usando verbo + preposição.\n\nPronto quando: você fala as 3 frases sem olhar o texto e cria 10 cartões de sentence mining da semana.",
+      "perguntas": [
+        {
+          "p": "Qual o erro comum em \"Verbo + preposição\"?",
+          "r": "Erro comum: “depend of” → depend on."
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "titulo": "Conectores I",
+      "objetivo": "Ligar ideias simples: and, but, because, so. Segue o roteiro de 12 semanas (A2 → B1), 30 min por dia.",
+      "tarefas": [
+        "Seg a Sex (30 min): ler/escutar o barril de conteúdos, 1 trecho de shadowing e 10 cartões de sentence mining no Anki",
+        "Sáb (30 min): revisar os cartões e gravar a fala do tema",
+        "Dom (15 min): revisão leve e tempos mortos (áudio no trajeto)",
+        "Micro-hábito diário: 5 frases em voz alta no fim do dia"
+      ],
+      "conceito": {
+        "titulo": "Conectores básicos",
+        "analogia": "Aprender inglês pelo Natural Method é como a criança aprendendo a língua da casa: muito input compreensível antes de cobrar fala, e gramática como etiqueta posterior. And soma, but contrasta, because explica a causa e so mostra a consequência.",
+        "cotidiano": "Ao ouvir uma série legendada no inglês, você começa a reconhecer frases inteiras antes de saber analisá-las. É esse reconhecimento que vira fala.",
+        "mapa": [
+          {
+            "t": "Conectores I",
+            "f": [
+              {
+                "t": "Meta",
+                "f": [
+                  {
+                    "t": "Ligar ideias simples: and, but, because, so."
+                  }
+                ]
+              },
+              {
+                "t": "Gramática",
+                "f": [
+                  {
+                    "t": "Conectores básicos"
+                  }
+                ]
+              },
+              {
+                "t": "Método",
+                "f": [
+                  {
+                    "t": "Input compreensível"
+                  },
+                  {
+                    "t": "Shadowing"
+                  },
+                  {
+                    "t": "Sentence mining e Anki"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exemplos": [
+        {
+          "titulo": "Frases-modelo",
+          "explicacao": "Leia em voz alta e copie para o Anki como cartões de uma frase.",
+          "linguagem": "texto",
+          "codigo": "I like C#, but I’m learning Java.\nI study every day because I want a remote job.\nThe API was slow, so we added a cache.\n\nErro comum: usar because no início sem concluir a ideia."
+        }
+      ],
+      "exercicio": "Grave em áudio 3 frases suas usando conectores básicos.\n\nPronto quando: você fala as 3 frases sem olhar o texto e cria 10 cartões de sentence mining da semana.",
+      "perguntas": [
+        {
+          "p": "Qual o erro comum em \"Conectores básicos\"?",
+          "r": "Erro comum: usar because no início sem concluir a ideia."
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "titulo": "Conectores II",
+      "objetivo": "Argumentar com however, although, therefore. Segue o roteiro de 12 semanas (A2 → B1), 30 min por dia.",
+      "tarefas": [
+        "Seg a Sex (30 min): ler/escutar o barril de conteúdos, 1 trecho de shadowing e 10 cartões de sentence mining no Anki",
+        "Sáb (30 min): revisar os cartões e gravar a fala do tema",
+        "Dom (15 min): revisão leve e tempos mortos (áudio no trajeto)",
+        "Micro-hábito diário: 5 frases em voz alta no fim do dia"
+      ],
+      "conceito": {
+        "titulo": "Conectores de contraste e resultado",
+        "analogia": "Aprender inglês pelo Natural Method é como a criança aprendendo a língua da casa: muito input compreensível antes de cobrar fala, e gramática como etiqueta posterior. However abre um contraste entre frases; although liga dois contrastes na mesma frase; therefore indica resultado.",
+        "cotidiano": "Ao ouvir uma série legendada no inglês, você começa a reconhecer frases inteiras antes de saber analisá-las. É esse reconhecimento que vira fala.",
+        "mapa": [
+          {
+            "t": "Conectores II",
+            "f": [
+              {
+                "t": "Meta",
+                "f": [
+                  {
+                    "t": "Argumentar com however, although, therefore."
+                  }
+                ]
+              },
+              {
+                "t": "Gramática",
+                "f": [
+                  {
+                    "t": "Conectores de contraste e resultado"
+                  }
+                ]
+              },
+              {
+                "t": "Método",
+                "f": [
+                  {
+                    "t": "Input compreensível"
+                  },
+                  {
+                    "t": "Shadowing"
+                  },
+                  {
+                    "t": "Sentence mining e Anki"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exemplos": [
+        {
+          "titulo": "Frases-modelo",
+          "explicacao": "Leia em voz alta e copie para o Anki como cartões de uma frase.",
+          "linguagem": "texto",
+          "codigo": "I’m learning fast. However, I still need practice.\nAlthough it’s hard, I enjoy it.\nThe tests passed; therefore, we released.\n\nErro comum: “Although… but…” na mesma frase."
+        }
+      ],
+      "exercicio": "Grave em áudio 3 frases suas usando conectores de contraste e resultado.\n\nPronto quando: você fala as 3 frases sem olhar o texto e cria 10 cartões de sentence mining da semana.",
+      "perguntas": [
+        {
+          "p": "Qual o erro comum em \"Conectores de contraste e resultado\"?",
+          "r": "Erro comum: “Although… but…” na mesma frase."
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "titulo": "Tell me about yourself",
+      "objetivo": "Responder a pergunta clássica em 1 a 2 minutos. Segue o roteiro de 12 semanas (A2 → B1), 30 min por dia.",
+      "tarefas": [
+        "Seg a Sex (30 min): ler/escutar o barril de conteúdos, 1 trecho de shadowing e 10 cartões de sentence mining no Anki",
+        "Sáb (30 min): revisar os cartões e gravar a fala do tema",
+        "Dom (15 min): revisão leve e tempos mortos (áudio no trajeto)",
+        "Micro-hábito diário: 5 frases em voz alta no fim do dia"
+      ],
+      "conceito": {
+        "titulo": "Present perfect para experiência",
+        "analogia": "Aprender inglês pelo Natural Method é como a criança aprendendo a língua da casa: muito input compreensível antes de cobrar fala, e gramática como etiqueta posterior. Use have/has + particípio para experiência sem data: I have worked with .NET for six years.",
+        "cotidiano": "Ao ouvir uma série legendada no inglês, você começa a reconhecer frases inteiras antes de saber analisá-las. É esse reconhecimento que vira fala.",
+        "mapa": [
+          {
+            "t": "Tell me about yourself",
+            "f": [
+              {
+                "t": "Meta",
+                "f": [
+                  {
+                    "t": "Responder a pergunta clássica em 1 a 2 minutos."
+                  }
+                ]
+              },
+              {
+                "t": "Gramática",
+                "f": [
+                  {
+                    "t": "Present perfect para experiência"
+                  }
+                ]
+              },
+              {
+                "t": "Método",
+                "f": [
+                  {
+                    "t": "Input compreensível"
+                  },
+                  {
+                    "t": "Shadowing"
+                  },
+                  {
+                    "t": "Sentence mining e Anki"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exemplos": [
+        {
+          "titulo": "Frases-modelo",
+          "explicacao": "Leia em voz alta e copie para o Anki como cartões de uma frase.",
+          "linguagem": "texto",
+          "codigo": "I have worked with .NET for six years.\nI’ve led two migration projects.\nI haven’t used Kubernetes in production.\n\nErro comum: “I work here since 2024” → I have worked here since 2024."
+        }
+      ],
+      "exercicio": "Grave em áudio 3 frases suas usando present perfect para experiência.\n\nPronto quando: você fala as 3 frases sem olhar o texto e cria 10 cartões de sentence mining da semana.",
+      "perguntas": [
+        {
+          "p": "Qual o erro comum em \"Present perfect para experiência\"?",
+          "r": "Erro comum: “I work here since 2024” → I have worked here since 2024."
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "titulo": "Escrever em inglês",
+      "objetivo": "Escrever um e-mail e um resumo profissional curtos. Segue o roteiro de 12 semanas (A2 → B1), 30 min por dia.",
+      "tarefas": [
+        "Seg a Sex (30 min): ler/escutar o barril de conteúdos, 1 trecho de shadowing e 10 cartões de sentence mining no Anki",
+        "Sáb (30 min): revisar os cartões e gravar a fala do tema",
+        "Dom (15 min): revisão leve e tempos mortos (áudio no trajeto)",
+        "Micro-hábito diário: 5 frases em voz alta no fim do dia"
+      ],
+      "conceito": {
+        "titulo": "Estrutura de e-mail profissional",
+        "analogia": "Aprender inglês pelo Natural Method é como a criança aprendendo a língua da casa: muito input compreensível antes de cobrar fala, e gramática como etiqueta posterior. Abertura clara, um assunto por parágrafo, pedido explícito e fechamento educado.",
+        "cotidiano": "Ao ouvir uma série legendada no inglês, você começa a reconhecer frases inteiras antes de saber analisá-las. É esse reconhecimento que vira fala.",
+        "mapa": [
+          {
+            "t": "Escrever em inglês",
+            "f": [
+              {
+                "t": "Meta",
+                "f": [
+                  {
+                    "t": "Escrever um e-mail e um resumo profissional curtos."
+                  }
+                ]
+              },
+              {
+                "t": "Gramática",
+                "f": [
+                  {
+                    "t": "Estrutura de e-mail profissional"
+                  }
+                ]
+              },
+              {
+                "t": "Método",
+                "f": [
+                  {
+                    "t": "Input compreensível"
+                  },
+                  {
+                    "t": "Shadowing"
+                  },
+                  {
+                    "t": "Sentence mining e Anki"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exemplos": [
+        {
+          "titulo": "Frases-modelo",
+          "explicacao": "Leia em voz alta e copie para o Anki como cartões de uma frase.",
+          "linguagem": "texto",
+          "codigo": "I’m writing to ask about the position.\nCould you share the next steps?\nThank you for your time.\n\nErro comum: tradução literal; escreva em PT, depois reescreva em frases simples."
+        }
+      ],
+      "exercicio": "Grave em áudio 3 frases suas usando estrutura de e-mail profissional.\n\nPronto quando: você fala as 3 frases sem olhar o texto e cria 10 cartões de sentence mining da semana.",
+      "perguntas": [
+        {
+          "p": "Qual o erro comum em \"Estrutura de e-mail profissional\"?",
+          "r": "Erro comum: tradução literal; escreva em PT, depois reescreva em frases simples."
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "titulo": "Entrevista comportamental",
+      "objetivo": "Responder perguntas de comportamento com o método STAR. Segue o roteiro de 12 semanas (A2 → B1), 30 min por dia.",
+      "tarefas": [
+        "Seg a Sex (30 min): ler/escutar o barril de conteúdos, 1 trecho de shadowing e 10 cartões de sentence mining no Anki",
+        "Sáb (30 min): revisar os cartões e gravar a fala do tema",
+        "Dom (15 min): revisão leve e tempos mortos (áudio no trajeto)",
+        "Micro-hábito diário: 5 frases em voz alta no fim do dia"
+      ],
+      "conceito": {
+        "titulo": "Past simple + conectores de sequência",
+        "analogia": "Aprender inglês pelo Natural Method é como a criança aprendendo a língua da casa: muito input compreensível antes de cobrar fala, e gramática como etiqueta posterior. Conte situação, tarefa, ação e resultado usando first, then, after that, finally.",
+        "cotidiano": "Ao ouvir uma série legendada no inglês, você começa a reconhecer frases inteiras antes de saber analisá-las. É esse reconhecimento que vira fala.",
+        "mapa": [
+          {
+            "t": "Entrevista comportamental",
+            "f": [
+              {
+                "t": "Meta",
+                "f": [
+                  {
+                    "t": "Responder perguntas de comportamento com o método STAR."
+                  }
+                ]
+              },
+              {
+                "t": "Gramática",
+                "f": [
+                  {
+                    "t": "Past simple + conectores de sequência"
+                  }
+                ]
+              },
+              {
+                "t": "Método",
+                "f": [
+                  {
+                    "t": "Input compreensível"
+                  },
+                  {
+                    "t": "Shadowing"
+                  },
+                  {
+                    "t": "Sentence mining e Anki"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exemplos": [
+        {
+          "titulo": "Frases-modelo",
+          "explicacao": "Leia em voz alta e copie para o Anki como cartões de uma frase.",
+          "linguagem": "texto",
+          "codigo": "The situation was a late release.\nFirst, I checked the logs.\nFinally, we fixed it and delivered on time.\n\nErro comum: falar só do time; diga o que você fez (I, não we)."
+        }
+      ],
+      "exercicio": "Grave em áudio 3 frases suas usando past simple + conectores de sequência.\n\nPronto quando: você fala as 3 frases sem olhar o texto e cria 10 cartões de sentence mining da semana.",
+      "perguntas": [
+        {
+          "p": "Qual o erro comum em \"Past simple + conectores de sequência\"?",
+          "r": "Erro comum: falar só do time; diga o que você fez (I, não we)."
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "titulo": "Entrevista técnica e revisão",
+      "objetivo": "Explicar uma decisão técnica e revisar tudo. Segue o roteiro de 12 semanas (A2 → B1), 30 min por dia.",
+      "tarefas": [
+        "Seg a Sex (30 min): ler/escutar o barril de conteúdos, 1 trecho de shadowing e 10 cartões de sentence mining no Anki",
+        "Sáb (30 min): revisar os cartões e gravar a fala do tema",
+        "Dom (15 min): revisão leve e tempos mortos (áudio no trajeto)",
+        "Micro-hábito diário: 5 frases em voz alta no fim do dia"
+      ],
+      "conceito": {
+        "titulo": "Modais: should, could, might",
+        "analogia": "Aprender inglês pelo Natural Method é como a criança aprendendo a língua da casa: muito input compreensível antes de cobrar fala, e gramática como etiqueta posterior. Should para recomendação, could para possibilidade e pedido educado, might para incerteza.",
+        "cotidiano": "Ao ouvir uma série legendada no inglês, você começa a reconhecer frases inteiras antes de saber analisá-las. É esse reconhecimento que vira fala.",
+        "mapa": [
+          {
+            "t": "Entrevista técnica e revisão",
+            "f": [
+              {
+                "t": "Meta",
+                "f": [
+                  {
+                    "t": "Explicar uma decisão técnica e revisar tudo."
+                  }
+                ]
+              },
+              {
+                "t": "Gramática",
+                "f": [
+                  {
+                    "t": "Modais: should, could, might"
+                  }
+                ]
+              },
+              {
+                "t": "Método",
+                "f": [
+                  {
+                    "t": "Input compreensível"
+                  },
+                  {
+                    "t": "Shadowing"
+                  },
+                  {
+                    "t": "Sentence mining e Anki"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exemplos": [
+        {
+          "titulo": "Frases-modelo",
+          "explicacao": "Leia em voz alta e copie para o Anki como cartões de uma frase.",
+          "linguagem": "texto",
+          "codigo": "We should add retry here.\nCould you repeat the question?\nIt might be a timeout.\n\nErro comum: “I should to” → I should."
+        }
+      ],
+      "exercicio": "Grave em áudio 3 frases suas usando modais: should, could, might.\n\nPronto quando: você fala as 3 frases sem olhar o texto e cria 10 cartões de sentence mining da semana.",
+      "perguntas": [
+        {
+          "p": "Qual o erro comum em \"Modais: should, could, might\"?",
+          "r": "Erro comum: “I should to” → I should."
         }
       ]
     }

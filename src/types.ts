@@ -15,12 +15,21 @@ export interface Pergunta {
   r: string
 }
 
+export interface Exemplo {
+  titulo: string
+  explicacao: string
+  linguagem: string
+  codigo: string
+}
+
 export interface Semana {
   n: number
   titulo: string
   objetivo: string
   tarefas: string[]
   conceito: Conceito
+  exemplos?: Exemplo[]
+  exercicio?: string
   perguntas: Pergunta[]
 }
 

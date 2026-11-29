@@ -1,77 +1,210 @@
 {
   "id": "java",
   "titulo": "Java e Spring Boot",
-  "subtitulo": "Segundo stack para quem já vem do .NET · 6 semanas",
+  "subtitulo": "Baseada na sua Trilha Java de Mercado e no java-crud-observavel · 9 semanas",
   "sigla": "JV",
   "semanas": [
     {
       "n": 1,
-      "titulo": "Linguagem e ferramentas",
-      "objetivo": "Instalar o ambiente, entender JVM e Maven e rodar um projeto Spring Boot pela primeira vez.",
+      "titulo": "Java moderno para quem vem de C#",
+      "objetivo": "Ler e escrever Java atual com conforto. Semana de tradução: o que é igual, o que muda de nome e as ideias realmente novas (JVM, checked exceptions, ausência de properties, threads virtuais). Segue a Semana 1 da sua Trilha Java de Mercado.",
       "tarefas": [
-        "Instalar o JDK 21 e conferir com `java -version`",
-        "Entender a estrutura do `pom.xml` e o papel do Maven",
-        "Rodar `mvn verify` no projeto de estudo",
-        "Subir o projeto com `docker compose up -d --build`",
-        "Montar uma tabela de termos C# x Java (namespace/package, NuGet/Maven, interface, record)"
+        "D1: instalar o JDK 25 e rodar Hello.java e Ola.java (javac, java, javap -c)",
+        "D2: records, enums, sealed e switch por padrão",
+        "D3 em diante: streams, Optional, exceções e threads virtuais (conforme liberado na sua trilha)",
+        "Escrever o equivalente Java de List<string> e de interpolação $\"Olá {nome}\""
       ],
       "conceito": {
-        "titulo": "JVM e bytecode",
-        "analogia": "Imagine um plano de aula escrito em uma linguagem padronizada, como a BNCC, que qualquer escola consegue interpretar. O código Java é compilado para bytecode, que é esse plano padronizado. A JVM é a coordenação de cada escola: ela lê o mesmo plano e executa de acordo com a realidade local (Windows, Linux, Mac).",
-        "cotidiano": "Um arquivo PDF abre no celular, no notebook e na TV, porque cada aparelho tem um leitor próprio. O mesmo `.jar` roda em qualquer máquina que tenha uma JVM, sem recompilar.",
+        "titulo": "JDK, JVM e bytecode",
+        "analogia": "O JDK é a mala completa do professor. O javac transforma o plano de aula em um plano padronizado (bytecode, .class). A JVM é a sala de aula que executa esse plano em qualquer escola, Windows, Linux ou Mac. O JIT é o professor experiente que, depois de repetir a explicação muitas vezes, passa a fazê-la de cabeça. Um record é a ficha de matrícula: só dados, preenchida uma vez. Uma interface sealed é a lista fechada de instrumentos de avaliação: o switch sabe que cobriu todos os casos.",
+        "cotidiano": "Um PDF abre igual em qualquer computador porque existe um leitor em cada um. O bytecode é o PDF e a JVM é o leitor.",
         "mapa": [
           {
-            "t": "Execução do Java",
+            "t": "Java moderno",
             "f": [
-              { "t": "Código-fonte (.java)" },
-              { "t": "Compilador javac", "f": [{ "t": "Gera bytecode (.class)" }] },
-              { "t": "JVM", "f": [{ "t": "Interpreta e compila em tempo de execução (JIT)" }, { "t": "Gerencia memória (garbage collector)" }] }
+              {
+                "t": "JDK 25 LTS (17 e 21 ainda comuns)"
+              },
+              {
+                "t": "JVM e bytecode"
+              },
+              {
+                "t": "Records, enums, sealed"
+              },
+              {
+                "t": "Switch por padrão"
+              },
+              {
+                "t": "Convenção: métodos em camelCase"
+              }
             ]
-          },
-          {
-            "t": "Pacotes",
-            "f": [{ "t": "JDK: compilar e executar" }, { "t": "JRE: só executar" }]
           }
         ]
       },
-      "perguntas": [
+      "exemplos": [
         {
-          "p": "Qual a diferença entre JDK, JRE e JVM?",
-          "r": "A JVM é a máquina virtual que executa o bytecode. O JRE é a JVM mais as bibliotecas padrão, suficiente para rodar aplicações. O JDK inclui o JRE e as ferramentas de desenvolvimento, como o compilador javac. Hoje as distribuições costumam entregar só o JDK."
+          "titulo": "Hello.java (Java 25)",
+          "explicacao": "Arquivo compacto, sem class e sem public static void main. Rode com java Hello.java.",
+          "linguagem": "java",
+          "codigo": "void main() {\n    String nome = \"José\";\n    var versao = Runtime.version().feature();\n    System.out.println(\"Olá, \" + nome + \"! Rodando em Java \" + versao);\n}"
         },
         {
-          "p": "Para que serve o pom.xml e o que `mvn verify` faz?",
-          "r": "O pom.xml descreve o projeto: coordenadas, dependências, plugins e versão do Java. O comando `mvn verify` percorre o ciclo de vida do Maven até a fase verify: compila, roda os testes e empacota, e executa as verificações de integração configuradas."
+          "titulo": "Forma clássica em duas etapas",
+          "explicacao": "É o que você verá em quase todo código de mercado.",
+          "linguagem": "java",
+          "codigo": "public class Ola {\n    public static void main(String[] args) {\n        System.out.println(\"Olá, Java clássico!\");\n    }\n}\n// javac Ola.java  -> gera Ola.class\n// java Ola        -> a JVM executa\n// javap -c Ola    -> mostra o bytecode (compare com o IL do .NET)"
+        },
+        {
+          "titulo": "Record, sealed e switch",
+          "explicacao": "Hierarquia fechada: sem default, o compilador exige cobrir todos os tipos.",
+          "linguagem": "java",
+          "codigo": "sealed interface Avaliacao permits Prova, Trabalho, Seminario {}\nrecord Prova(double nota) implements Avaliacao {}\nrecord Trabalho(double nota, int integrantes) implements Avaliacao {}\nrecord Seminario(double nota) implements Avaliacao {}\n\nstatic String descrever(Avaliacao a) {\n    return switch (a) {\n        case Prova p -> \"Prova: \" + p.nota();\n        case Trabalho t when t.integrantes() > 1 -> \"Trabalho em grupo: \" + t.nota();\n        case Trabalho t -> \"Trabalho individual: \" + t.nota();\n        case Seminario s -> \"Seminário: \" + s.nota();\n    };\n}"
+        }
+      ],
+      "exercicio": "Rode os dois formatos e execute javap -c Ola para achar a chamada ao println.\n\nPronto quando: você escreve sem consultar o equivalente Java de new List<string> { \"a\", \"b\" } (List.of) e de $\"Olá {nome}\" (\"...\".formatted(nome)).",
+      "perguntas": [
+        {
+          "p": "Qual a diferença entre JDK e JVM?",
+          "r": "O JDK é o kit completo (compilador e ferramentas). A JVM é a máquina que executa o bytecode. No .NET, seria o SDK e o CLR."
+        },
+        {
+          "p": "Por que usar sealed com switch?",
+          "r": "A hierarquia é fechada, então o compilador sabe todos os casos e avisa se algum for esquecido."
         }
       ]
     },
     {
       "n": 2,
-      "titulo": "Spring Boot e JPA",
-      "objetivo": "Construir um CRUD com camadas, injeção de dependência e persistência com JPA e Flyway.",
+      "titulo": "Build e JVM",
+      "objetivo": "Maven, dependências, logging com SLF4J, noções de heap e GC e Git. Semana planejada na sua trilha.",
       "tarefas": [
-        "Ler o controller, o service e o repository de Produto",
-        "Entender a injeção por construtor no Spring",
-        "Criar uma nova migration Flyway adicionando um campo ao produto",
-        "Criar um DTO de entrada e outro de saída para não expor a entidade",
-        "Testar os endpoints no Postman ou no Swagger"
+        "Criar um projeto Maven e entender o pom.xml",
+        "Adicionar uma dependência e ver o BOM",
+        "Configurar logs com SLF4J/Logback",
+        "Ler o uso de heap com jcmd ou VisualVM"
       ],
       "conceito": {
-        "titulo": "Injeção de dependência (IoC)",
-        "analogia": "Na escola, o professor não sai pelos corredores atrás de projetor, giz e caderno de chamada: a coordenação entrega o que ele precisa antes da aula. No Spring, o contêiner faz esse papel. A classe declara do que precisa, e o framework entrega as peças prontas.",
-        "cotidiano": "Num restaurante, o garçom não cozinha nem compra os ingredientes. Ele recebe o pedido e conta com a cozinha, que foi montada por outra pessoa. A classe só usa o que lhe foi entregue.",
+        "titulo": "Build e JVM",
+        "analogia": "O pom.xml é o plano de ensino: lista as matérias (dependências) e como a escola monta o currículo (build).",
+        "cotidiano": "O package.json do Node ou o csproj do .NET: lista o que o projeto precisa.",
         "mapa": [
           {
-            "t": "Injeção de dependência",
+            "t": "Build",
             "f": [
-              { "t": "Inversão de controle: o framework cria os objetos" },
-              { "t": "Formas de injetar", "f": [{ "t": "Construtor (recomendada)" }, { "t": "Setter" }, { "t": "Campo com @Autowired (evitar)" }] },
-              { "t": "Benefícios", "f": [{ "t": "Testes com mocks" }, { "t": "Baixo acoplamento" }] }
+              {
+                "t": "Maven e pom.xml"
+              },
+              {
+                "t": "Dependências e BOM"
+              },
+              {
+                "t": "SLF4J e Logback"
+              },
+              {
+                "t": "Heap e GC"
+              }
             ]
-          },
+          }
+        ]
+      },
+      "exemplos": [
+        {
+          "titulo": "Comandos Maven essenciais",
+          "explicacao": "Equivalem ao dotnet build, test e run.",
+          "linguagem": "bash",
+          "codigo": "./mvnw clean package   # compila, testa e empacota\n./mvnw test            # só os testes\n./mvnw spring-boot:run # sobe a aplicação"
+        }
+      ],
+      "exercicio": "Crie um projeto Maven, adicione uma dependência e registre uma mensagem com log.info.\n\nPronto quando: a mensagem aparece no console com nível e nome da classe.",
+      "perguntas": [
+        {
+          "p": "O que o pom.xml faz?",
+          "r": "Descreve o projeto, suas dependências e o ciclo de build, como o csproj no .NET."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "titulo": "Spring Boot",
+      "objetivo": "API REST com Spring Boot, validação, configuração e OpenAPI. Os exemplos vêm do seu java-crud-observavel (a parte de JPA e Flyway reaparece na Semana 4).",
+      "tarefas": [
+        "Ler a pasta `produto/` nesta ordem: `Produto` → `ProdutoRepository` → `ProdutoService` → `ProdutoController`",
+        "Achar no `ProdutoService` onde a injeção por construtor acontece",
+        "Criar um produto em `POST /api/v1/produtos` pelo Swagger e conferir o `201 Created` com o cabeçalho `Location`",
+        "Ler `V1__criar_produtos.sql` e entender por que o `application.yml` usa `ddl-auto: validate`",
+        "Adicionar a entidade `Categoria` ao CRUD, com a migration `V2`"
+      ],
+      "conceito": {
+        "titulo": "Controller, Service, Repository e Entity",
+        "analogia": "Imagine a secretaria de uma escola. O Controller é o balcão de atendimento: recebe o pedido do responsável e confere se o formulário veio preenchido. O Service é a coordenação: aplica as regras da escola (pode matricular? há vaga?). O Repository é o arquivo morto organizado: só guarda e busca fichas. A Entity é a ficha do aluno. O Spring é a direção, que entrega a cada setor as pessoas e ferramentas de que precisa (injeção de dependência). O Flyway é o livro de atas das mudanças na estrutura das fichas: cada alteração fica numerada (V1, V2...).",
+        "cotidiano": "Você chama `POST /api/v1/produtos` com um teclado. O balcão (controller) valida o JSON (`@Valid`), repassa à coordenação (service), que salva pelo arquivo (repository). O banco devolve a ficha e a API responde `201 Created` com o endereço do novo produto no cabeçalho `Location`.",
+        "mapa": [
           {
-            "t": "Equivalente no .NET",
-            "f": [{ "t": "Services.AddScoped e construtor" }]
+            "t": "Spring Boot + JPA",
+            "f": [
+              {
+                "t": "Camadas",
+                "f": [
+                  {
+                    "t": "Controller (HTTP, validação)"
+                  },
+                  {
+                    "t": "Service (regras, transação)"
+                  },
+                  {
+                    "t": "Repository (Spring Data JPA)"
+                  },
+                  {
+                    "t": "Entity (tabela)"
+                  }
+                ]
+              },
+              {
+                "t": "Conceitos-chave",
+                "f": [
+                  {
+                    "t": "Injeção de dependência"
+                  },
+                  {
+                    "t": "@Transactional"
+                  },
+                  {
+                    "t": "DTO (record) x Entity"
+                  },
+                  {
+                    "t": "Paginação (Pageable)"
+                  }
+                ]
+              },
+              {
+                "t": "Banco",
+                "f": [
+                  {
+                    "t": "PostgreSQL"
+                  },
+                  {
+                    "t": "Flyway (migrations versionadas)"
+                  },
+                  {
+                    "t": "@Version (concorrência otimista)"
+                  }
+                ]
+              },
+              {
+                "t": "Boas práticas",
+                "f": [
+                  {
+                    "t": "open-in-view=false"
+                  },
+                  {
+                    "t": "ddl-auto=validate"
+                  },
+                  {
+                    "t": "Erros em ProblemDetail"
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -84,30 +217,165 @@
           "p": "Por que não expor a entidade JPA diretamente na API?",
           "r": "A entidade espelha o banco e pode conter campos internos, relacionamentos preguiçosos (lazy) e dados sensíveis. Expor isso acopla o contrato da API ao esquema do banco e pode causar vazamento de dados e erros de serialização. Um DTO define exatamente o que entra e o que sai."
         }
+      ],
+      "exemplos": [
+        {
+          "titulo": "Controller: criar devolvendo 201 e Location",
+          "explicacao": "Trecho real do `ProdutoController`. O `@Valid` dispara as validações do `ProdutoRequest`, e o `Location` aponta para o novo recurso.",
+          "linguagem": "java",
+          "codigo": "@PostMapping\npublic ResponseEntity<ProdutoResponse> criar(@Valid @RequestBody ProdutoRequest request) {\n    ProdutoResponse criado = service.criar(request);\n    URI location = ServletUriComponentsBuilder.fromCurrentRequest()\n            .path(\"/{id}\").buildAndExpand(criado.id()).toUri();\n    return ResponseEntity.created(location).body(criado);\n}"
+        },
+        {
+          "titulo": "Service: atualizar sem chamar save()",
+          "explicacao": "Trecho real do `ProdutoService`. Dentro de `@Transactional`, a entidade carregada é monitorada pelo JPA: ao fim do método, a mudança é gravada sozinha (dirty checking). Isso lembra o change tracking do EF Core.",
+          "linguagem": "java",
+          "codigo": "@Transactional\npublic ProdutoResponse atualizar(UUID id, ProdutoRequest req) {\n    Produto produto = obter(id);\n    produto.atualizar(req.nome(), req.descricao(), req.preco(), req.estoque());\n    return ProdutoResponse.de(produto);   // o commit grava a alteração\n}\n\nprivate Produto obter(UUID id) {\n    return repository.findById(id)\n            .orElseThrow(() -> new ProdutoNaoEncontradoException(id));\n}"
+        },
+        {
+          "titulo": "Migration V2: categorias",
+          "explicacao": "Arquivo novo em `src/main/resources/db/migration/V2__criar_categorias.sql`. Nunca edite uma migration que já rodou: crie a próxima. Como o `ddl-auto` é `validate`, a entidade Java precisa bater com este esquema.",
+          "linguagem": "sql",
+          "codigo": "CREATE TABLE categorias (\n    id   UUID        PRIMARY KEY,\n    nome VARCHAR(80) NOT NULL UNIQUE\n);\n\nALTER TABLE produtos\n    ADD COLUMN categoria_id UUID REFERENCES categorias (id);"
+        }
+      ],
+      "exercicio": "Adicione a entidade `Categoria` e o relacionamento com `Produto` (migration `V2`).\n\nPronto quando: existe um endpoint para criar categorias, o produto aceita `categoriaId`, a resposta mostra a categoria e `mvn verify` passa."
+    },
+    {
+      "n": 4,
+      "titulo": "Persistência",
+      "objetivo": "Spring Data JPA, Hibernate, PostgreSQL, Flyway, transações e o problema N+1. Semana planejada na sua trilha.",
+      "tarefas": [
+        "Mapear uma entidade com JPA",
+        "Versionar o banco com Flyway",
+        "Entender @Transactional",
+        "Identificar e corrigir um N+1"
+      ],
+      "conceito": {
+        "titulo": "Persistência",
+        "analogia": "Flyway é o histórico escolar do banco: cada migração é um registro que nunca se reescreve.",
+        "cotidiano": "O controle de versões do banco, como as migrations do EF Core.",
+        "mapa": [
+          {
+            "t": "Persistência",
+            "f": [
+              {
+                "t": "JPA e Hibernate"
+              },
+              {
+                "t": "Flyway"
+              },
+              {
+                "t": "Transações"
+              },
+              {
+                "t": "N+1"
+              }
+            ]
+          }
+        ]
+      },
+      "exemplos": [
+        {
+          "titulo": "Migration Flyway",
+          "explicacao": "Nome V<versão>__descricao.sql. Nunca edite uma já aplicada.",
+          "linguagem": "sql",
+          "codigo": "-- V2__criar_categorias.sql\nCREATE TABLE categoria (\n  id BIGSERIAL PRIMARY KEY,\n  nome VARCHAR(80) NOT NULL UNIQUE\n);"
+        }
+      ],
+      "exercicio": "Ative o log do SQL e liste produtos com a categoria.\n\nPronto quando: você vê o N+1 no log e o remove com JOIN FETCH.",
+      "perguntas": [
+        {
+          "p": "O que é o problema N+1?",
+          "r": "Uma consulta traz N itens e depois uma consulta extra por item. Corrige-se com JOIN FETCH ou @EntityGraph."
+        }
       ]
     },
     {
-      "n": 3,
+      "n": 5,
       "titulo": "Segurança",
       "objetivo": "Entender autenticação com JWT, perfis de acesso e armazenamento seguro de senhas.",
       "tarefas": [
-        "Fazer login com o usuário admin e guardar o token",
-        "Chamar um endpoint protegido com e sem token",
-        "Comparar o acesso dos perfis admin e leitor",
-        "Ler a configuração do Spring Security (deny by default)",
-        "Entender por que o segredo do JWT é validado na inicialização"
+        "Ler `config/SecurityConfig.java` e a pasta `security/`",
+        "Identificar as duas portarias (filter chains): uma para `/actuator/**` e outra para `/api/**`",
+        "Fazer o experimento 4 do README: errar a senha 6 vezes e receber `429` com `Retry-After`",
+        "Fazer o experimento 5: `POST` com o token do `leitor` (403), sem token (401) e `/actuator/prometheus` sem credenciais (401)",
+        "Ler `SecurityProperties` e descobrir por que a aplicação não sobe com segredo JWT fraco"
       ],
       "conceito": {
-        "titulo": "Autenticação x autorização",
-        "analogia": "A matrícula comprova quem é o aluno (autenticação). Já o que ele pode acessar, como o diário de classe ou a sala dos professores, depende do perfil (autorização). Estar matriculado não abre todas as portas da escola.",
-        "cotidiano": "No prédio comercial, o crachá na portaria prova quem você é. Depois, o elevador só deixa você subir aos andares da sua empresa. São duas verificações diferentes.",
+        "titulo": "Autenticação, autorização e JWT",
+        "analogia": "Segurança é o controle de acesso da escola. Autenticação é a portaria conferindo o crachá (quem é você?). Autorização é saber quais salas esse crachá abre: o aluno entra na sala de aula, mas não na sala dos professores (papéis USER e ADMIN). O JWT é um crachá com validade curta e assinatura: qualquer porta confere se é autêntico sem ligar para a secretaria. Senha com BCrypt é guardar só uma impressão digital da senha, nunca a senha. A regra de ouro: tudo que não foi explicitamente liberado fica trancado (`denyAll`).",
+        "cotidiano": "O `leitor` tenta criar um produto: o crachá dele é válido (não é 401), mas não abre aquela porta, então recebe 403. Alguém sem crachá tenta entrar: 401. Um atacante testa 100 senhas: depois da 5ª, o rate limit devolve 429. E o endpoint de métricas, que revela o interior do sistema, exige senha própria.",
         "mapa": [
           {
-            "t": "Segurança da API",
+            "t": "Segurança",
             "f": [
-              { "t": "Autenticação: quem é você", "f": [{ "t": "Login com usuário e senha" }, { "t": "Senha com BCrypt" }] },
-              { "t": "Autorização: o que pode fazer", "f": [{ "t": "Perfis (admin, leitor)" }, { "t": "Deny by default" }] },
-              { "t": "JWT", "f": [{ "t": "Header, payload e assinatura" }, { "t": "Assinado, não criptografado" }] }
+              {
+                "t": "Autenticação",
+                "f": [
+                  {
+                    "t": "Login -> JWT (vida curta, HS256 fixado)"
+                  },
+                  {
+                    "t": "BCrypt (senha)"
+                  },
+                  {
+                    "t": "Mesma resposta para usuário inexistente e senha errada"
+                  }
+                ]
+              },
+              {
+                "t": "Autorização",
+                "f": [
+                  {
+                    "t": "Papéis (USER lê, ADMIN escreve)"
+                  },
+                  {
+                    "t": "denyAll por padrão"
+                  }
+                ]
+              },
+              {
+                "t": "OWASP Top 10 neste projeto",
+                "f": [
+                  {
+                    "t": "A01 Controle de acesso: regras por papel"
+                  },
+                  {
+                    "t": "A02 Criptografia: BCrypt e segredo forte"
+                  },
+                  {
+                    "t": "A03 Injeção: JPA parametrizado e validação"
+                  },
+                  {
+                    "t": "A07 Falhas de autenticação: rate limit e token curto"
+                  }
+                ]
+              },
+              {
+                "t": "Segredos",
+                "f": [
+                  {
+                    "t": ".env fora do git"
+                  },
+                  {
+                    "t": "Em produção: cofre (Key Vault)"
+                  }
+                ]
+              },
+              {
+                "t": "Próximos passos",
+                "f": [
+                  {
+                    "t": "OIDC com Keycloak (RS256, refresh token)"
+                  },
+                  {
+                    "t": "TLS no proxy"
+                  },
+                  {
+                    "t": "Scan de imagem (Trivy)"
+                  }
+                ]
+              }
             ]
           }
         ]
@@ -121,31 +389,169 @@
           "p": "O conteúdo de um JWT é secreto?",
           "r": "Não. O JWT normalmente é apenas assinado: qualquer pessoa pode decodificar o payload. A assinatura garante que o conteúdo não foi alterado, mas não esconde nada. Por isso não se coloca senha nem dado sensível dentro dele."
         }
-      ]
+      ],
+      "exemplos": [
+        {
+          "titulo": "As regras de acesso da API",
+          "explicacao": "Trecho real do `apiChain` em `SecurityConfig`. Leitura (GET) para USER ou ADMIN, escrita só para ADMIN, e o que não foi liberado é negado.",
+          "linguagem": "java",
+          "codigo": ".authorizeHttpRequests(auth -> auth\n        .requestMatchers(\"/api/v1/auth/login\").permitAll()\n        .requestMatchers(\"/v3/api-docs/**\", \"/swagger-ui/**\", \"/swagger-ui.html\").permitAll()\n        .requestMatchers(HttpMethod.GET, \"/api/v1/produtos/**\").hasAnyRole(\"USER\", \"ADMIN\")\n        .requestMatchers(\"/api/v1/produtos/**\").hasRole(\"ADMIN\")\n        .anyRequest().denyAll())"
+        },
+        {
+          "titulo": "Fixar o algoritmo e validar o token",
+          "explicacao": "Trecho real do `jwtDecoder`. Fixar o HS256 evita o ataque de troca de algoritmo, e o validador confere expiração, início de validade e emissor.",
+          "linguagem": "java",
+          "codigo": "NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(secretKey(props))\n        .macAlgorithm(MacAlgorithm.HS256)\n        .build();\ndecoder.setJwtValidator(JwtValidators.createDefaultWithIssuer(props.issuer()));"
+        },
+        {
+          "titulo": "Testar 401, 403 e 429 na linha de comando",
+          "explicacao": "As senhas estão no seu `.env`. Troque `<LEITOR_PASSWORD>` e `<ID>` pelos valores reais.",
+          "linguagem": "bash",
+          "codigo": "TOKEN=$(curl -s localhost:8080/api/v1/auth/login -H 'Content-Type: application/json' \\\n  -d '{\"username\":\"leitor\",\"password\":\"<LEITOR_PASSWORD>\"}' \\\n  | sed 's/.*\"accessToken\":\"\\([^\"]*\\)\".*/\\1/')\n\n# leitor lê: 200\ncurl -i localhost:8080/api/v1/produtos -H \"Authorization: Bearer $TOKEN\"\n\n# leitor escreve: 403\ncurl -i -X DELETE localhost:8080/api/v1/produtos/<ID> -H \"Authorization: Bearer $TOKEN\"\n\n# sem token: 401\ncurl -i localhost:8080/api/v1/produtos"
+        }
+      ],
+      "exercicio": "Crie um papel `GERENTE` que pode atualizar produtos, mas não excluir.\n\nPronto quando: com o token do gerente o `PUT` retorna 200 e o `DELETE` retorna 403, e o admin continua podendo tudo."
     },
     {
-      "n": 4,
-      "titulo": "Resiliência",
-      "objetivo": "Proteger chamadas a serviços externos com Retry, Circuit Breaker, Bulkhead e Rate Limiter.",
+      "n": 6,
+      "titulo": "Testes",
+      "objetivo": "Cobrir o projeto com testes e transformá-lo em um item de portfólio.",
       "tarefas": [
-        "Chamar o endpoint que consulta a API de câmbio",
-        "Derrubar a API externa e observar o Retry em ação",
-        "Fazer o Circuit Breaker abrir e voltar a fechar",
-        "Entender a diferença entre Bulkhead e Rate Limiter",
-        "Ler a configuração do Resilience4j no application.yml"
+        "Rodar `mvn verify` e ler `ProdutoServiceTest` e `ProdutoApiTest`",
+        "Adicionar uma segunda entidade com relacionamento e os testes dela",
+        "Escrever o teste do breaker (exercício da semana 4) se ainda não fez",
+        "Revisar o README do projeto e publicar no seu GitHub",
+        "Refazer o CRUD no ASP.NET Core e comparar lado a lado com a versão Java"
       ],
       "conceito": {
-        "titulo": "Circuit Breaker",
-        "analogia": "Quando uma turma entra em tumulto, a coordenação suspende a atividade por um tempo em vez de insistir. Depois, libera uma tentativa pequena para ver se a calma voltou. O Circuit Breaker faz o mesmo com um serviço que está falhando: para de chamar, espera e testa aos poucos.",
-        "cotidiano": "O disjuntor da casa desarma quando há sobrecarga, para proteger a instalação. Só depois de resolver o problema você religa. Insistir em ligar tudo de novo pioraria a situação.",
+        "titulo": "Pirâmide de testes",
+        "analogia": "Na avaliação escolar existem a diagnóstica, a formativa e a somativa. Cada uma tem um momento e um custo. Os testes unitários são como as verificações rápidas e frequentes em sala, e os de ponta a ponta são como a prova final: valiosas, mas caras e poucas.",
+        "cotidiano": "Ao montar um carro, você testa cada peça na bancada (rápido e barato), depois o motor montado e, por fim, faz um test drive (lento e caro).",
         "mapa": [
           {
-            "t": "Padrões de resiliência",
+            "t": "Pirâmide de testes",
             "f": [
-              { "t": "Retry", "f": [{ "t": "Tenta de novo, com espera entre as tentativas" }] },
-              { "t": "Circuit Breaker", "f": [{ "t": "Fechado: chamadas normais" }, { "t": "Aberto: falha rápida" }, { "t": "Meio-aberto: testa algumas chamadas" }] },
-              { "t": "Bulkhead", "f": [{ "t": "Isola recursos para uma falha não derrubar tudo" }] },
-              { "t": "Rate Limiter", "f": [{ "t": "Limita chamadas por período" }] }
+              {
+                "t": "Unitários",
+                "f": [
+                  {
+                    "t": "Muitos, rápidos, com mocks"
+                  }
+                ]
+              },
+              {
+                "t": "Integração",
+                "f": [
+                  {
+                    "t": "Banco e camadas reais"
+                  },
+                  {
+                    "t": "Testcontainers"
+                  }
+                ]
+              },
+              {
+                "t": "Ponta a ponta",
+                "f": [
+                  {
+                    "t": "Poucos, lentos"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "Qual a diferença entre teste unitário e de integração?",
+          "r": "O unitário testa uma unidade isolada, com dependências simuladas (mocks), e roda em milissegundos. O de integração testa componentes juntos, como o repository com um banco real, e valida que as peças funcionam em conjunto."
+        },
+        {
+          "p": "Para que serve o Testcontainers?",
+          "r": "Ele sobe contêineres Docker descartáveis, como um PostgreSQL de verdade, durante os testes. Assim, os testes de integração rodam contra a mesma tecnologia de produção, em vez de um banco em memória que pode se comportar diferente."
+        }
+      ],
+      "exemplos": [
+        {
+          "titulo": "Teste unitário do service (do seu projeto)",
+          "explicacao": "Trecho real do `ProdutoServiceTest`: Mockito para o repositório e um `SimpleMeterRegistry` para conferir a métrica.",
+          "linguagem": "java",
+          "codigo": "@Test\nvoid criarSalvaProdutoEIncrementaMetrica() {\n    when(repository.save(any(Produto.class))).thenAnswer(inv -> inv.getArgument(0));\n\n    ProdutoResponse resposta = service.criar(\n            new ProdutoRequest(\"Teclado\", \"Mecânico\", new BigDecimal(\"199.90\"), 10));\n\n    assertThat(resposta.nome()).isEqualTo(\"Teclado\");\n    verify(repository).save(any(Produto.class));\n    assertThat(registry.get(\"produtos.criados\").counter().count()).isEqualTo(1.0);\n}\n\n@Test\nvoid buscarInexistenteLancaNaoEncontrado() {\n    UUID id = UUID.randomUUID();\n    when(repository.findById(id)).thenReturn(Optional.empty());\n\n    assertThatThrownBy(() -> service.buscar(id))\n            .isInstanceOf(ProdutoNaoEncontradoException.class);\n}"
+        },
+        {
+          "titulo": "Se o teste de integração falhar com Docker novo",
+          "explicacao": "Erro conhecido, anotado no README: 'client version 1.xx is too old' com Docker 29 ou superior. A correção é atualizar a versão do Testcontainers no `pom.xml`.",
+          "linguagem": "xml",
+          "codigo": "<properties>\n    <java.version>21</java.version>\n    <testcontainers.version><!-- use uma versão recente --></testcontainers.version>\n</properties>"
+        }
+      ],
+      "exercicio": "Refaça este CRUD no ASP.NET Core e compare lado a lado com a versão Java.\n\nPronto quando: você tem uma tabela com 8 diferenças e equivalências entre os dois (por exemplo `@Transactional` x `SaveChanges`, Resilience4j x Polly) e os dois projetos no GitHub."
+    },
+    {
+      "n": 7,
+      "titulo": "Mensageria e resiliência",
+      "objetivo": "Proteger chamadas a serviços externos com Retry, Circuit Breaker, Bulkhead e Rate Limiter.",
+      "tarefas": [
+        "Ler a pasta `cotacao/` e a seção `resilience4j` do `application.yml`",
+        "Entender a ordem de execução: Retry → CircuitBreaker → Bulkhead → chamada real",
+        "Fazer o experimento 2: apontar `COTACAO_URL` para uma URL que não existe e ver o breaker abrir",
+        "Fazer o experimento 3: chamar `/preco-usd` com a URL boa (`AO_VIVO`), trocar para a ruim e ver `CACHE`",
+        "Abrir a aba Alerts do Prometheus e ver o alerta `CircuitBreakerAberto`"
+      ],
+      "conceito": {
+        "titulo": "Resiliência: o plano B da escola",
+        "analogia": "Resiliência é o plano B da escola. O timeout é o limite de espera: se o professor substituto não chega em 10 minutos, a turma não fica parada para sempre. O retry é tentar ligar de novo para o substituto, esperando um pouco mais a cada tentativa. O circuit breaker é o disjuntor: se o telefone falhou 5 vezes seguidas, a secretaria para de ligar por um tempo e vai direto ao plano B. O bulkhead é separar vagas por turma: se uma sala lota, as outras continuam. O fallback é o plano B em si: usar a última informação conhecida ou avisar com clareza que o serviço está indisponível. O rate limiter é a fila com senha.",
+        "cotidiano": "Seu sistema consulta a cotação do dólar numa API externa que caiu. Sem proteção, cada requisição espera 30s, as threads acabam e seu sistema inteiro trava. Com resiliência: 3 tentativas rápidas, depois o disjuntor abre e as próximas chamadas respondem na hora com a última cotação (`origemCotacao: CACHE`) ou 503 claro. Quando a API volta, o disjuntor testa 3 chamadas e fecha sozinho.",
+        "mapa": [
+          {
+            "t": "Resiliência (Resilience4j)",
+            "f": [
+              {
+                "t": "Padrões",
+                "f": [
+                  {
+                    "t": "Timeout"
+                  },
+                  {
+                    "t": "Retry (backoff exponencial)"
+                  },
+                  {
+                    "t": "Circuit Breaker (closed / open / half-open)"
+                  },
+                  {
+                    "t": "Bulkhead"
+                  },
+                  {
+                    "t": "Rate Limiter (login)"
+                  },
+                  {
+                    "t": "Fallback (cache / 503)"
+                  }
+                ]
+              },
+              {
+                "t": "Ordem de execução",
+                "f": [
+                  {
+                    "t": "Retry -> CircuitBreaker -> Bulkhead -> chamada"
+                  }
+                ]
+              },
+              {
+                "t": "Cuidados",
+                "f": [
+                  {
+                    "t": "Só repetir operações idempotentes"
+                  },
+                  {
+                    "t": "Não segurar conexão de banco durante chamada externa"
+                  },
+                  {
+                    "t": "Monitorar o estado do breaker"
+                  }
+                ]
+              }
             ]
           }
         ]
@@ -159,30 +565,104 @@
           "p": "Qual o risco de usar Retry sem backoff?",
           "r": "Se muitos clientes repetem a chamada imediatamente, geram uma tempestade de requisições sobre um serviço que já está com problema, atrasando sua recuperação. O ideal é backoff exponencial com jitter e um número máximo de tentativas, combinado com Circuit Breaker."
         }
-      ]
+      ],
+      "exemplos": [
+        {
+          "titulo": "Proteger a chamada externa com anotações",
+          "explicacao": "Trecho real do `CotacaoService`. A ordem de execução é de fora para dentro: Retry, depois CircuitBreaker, depois Bulkhead. O fallback fica no Retry, a camada mais externa.",
+          "linguagem": "java",
+          "codigo": "@Retry(name = \"cotacao\", fallbackMethod = \"fallback\")\n@CircuitBreaker(name = \"cotacao\")\n@Bulkhead(name = \"cotacao\")\npublic Cotacao taxaUsdBrl() {\n    BigDecimal taxa = client.buscarUsdBrl();\n    ultimaTaxa.set(taxa);\n    return new Cotacao(taxa, Cotacao.AO_VIVO);\n}\n\nprotected Cotacao fallback(Throwable causa) {\n    BigDecimal ultima = ultimaTaxa.get();\n    if (ultima != null) {\n        return new Cotacao(ultima, Cotacao.CACHE);\n    }\n    throw new ServicoIndisponivelException(\"Serviço de cotação indisponível e sem cotação em cache\", causa);\n}"
+        },
+        {
+          "titulo": "Os parâmetros ficam no application.yml",
+          "explicacao": "Trecho real. Abre quando 50% ou mais das últimas 10 chamadas falham (com no mínimo 5), fica aberto 20 segundos e depois testa 3 chamadas.",
+          "linguagem": "yaml",
+          "codigo": "resilience4j:\n  circuitbreaker:\n    instances:\n      cotacao:\n        sliding-window-size: 10\n        minimum-number-of-calls: 5\n        failure-rate-threshold: 50\n        wait-duration-in-open-state: 20s\n        permitted-number-of-calls-in-half-open-state: 3\n  retry:\n    instances:\n      cotacao:\n        max-attempts: 3\n        wait-duration: 300ms\n        enable-exponential-backoff: true\n        exponential-backoff-multiplier: 2"
+        },
+        {
+          "titulo": "Experimento 2: derrubar a API e ver o breaker abrir",
+          "explicacao": "Depois do experimento, volte a URL ao normal. No Grafana, o estado do breaker muda para open, e a resposta passa a ser 503 (ou CACHE, se já houve uma chamada boa).",
+          "linguagem": "bash",
+          "codigo": "# no .env\nCOTACAO_URL=http://localhost:9/indisponivel\n\ndocker compose up -d app\n\n# repita várias vezes\ncurl -s localhost:8080/api/v1/produtos/<ID>/preco-usd -H \"Authorization: Bearer $TOKEN\""
+        }
+      ],
+      "exercicio": "Escreva um teste que prova que o breaker abre depois de falhas.\n\nDica: mocke o `CotacaoClient` para sempre lançar exceção, chame `taxaUsdBrl()` mais de 5 vezes e confira o estado `OPEN` no `CircuitBreakerRegistry`. As anotações só funcionam com o contexto do Spring, então use `@SpringBootTest`.\n\nPronto quando: o teste passa e falha se você aumentar o `failure-rate-threshold` para 100."
     },
     {
-      "n": 5,
-      "titulo": "Observabilidade",
+      "n": 8,
+      "titulo": "Observabilidade e entrega",
       "objetivo": "Enxergar o que a aplicação está fazendo com métricas, dashboards e tracing.",
       "tarefas": [
-        "Abrir o endpoint de métricas do Actuator",
-        "Ver as métricas no Prometheus",
-        "Explorar o dashboard provisionado no Grafana",
-        "Gerar tráfego e achar o trace no Jaeger",
-        "Provocar falhas e ver o efeito nos gráficos"
+        "Gerar tráfego (rode o `curl` de listagem em loop) e abrir o dashboard CRUD Observável no Grafana",
+        "Abrir o Jaeger, escolher o serviço `crud-observavel` e seguir o caminho de uma requisição",
+        "Ler `observabilidade/prometheus/rules.yml` e entender cada alerta",
+        "Criar um painel novo seu no Grafana",
+        "Criar um alerta novo seu no `rules.yml`"
       ],
       "conceito": {
-        "titulo": "Logs, métricas e traces",
-        "analogia": "Os logs são o diário de classe: o registro detalhado de cada aula. As métricas são o boletim: números que resumem o desempenho da turma. O trace é o acompanhamento do percurso de um aluno por todas as disciplinas, mostrando onde ele travou.",
-        "cotidiano": "Numa entrega de pedido, o log é o registro de cada parada do motoboy, a métrica é o tempo médio de entrega da semana e o trace é o mapa da rota de um pedido específico.",
+        "titulo": "Métricas, logs e traces",
+        "analogia": "Observabilidade é o acompanhamento pedagógico de uma turma, com três instrumentos. As métricas são o boletim: números ao longo do tempo, ótimos para ver tendência (a média caiu esta semana). Os logs são o diário de classe: o relato do que aconteceu em cada aula. Os traces são o histórico completo de um aluno específico num dia: por quais salas passou e quanto tempo ficou em cada uma. O Prometheus recolhe e guarda os boletins, o Grafana é o mural com gráficos, o Jaeger mostra o percurso do aluno, e os alertas são a campainha que toca quando algo foge do normal.",
+        "cotidiano": "Os clientes reclamam de lentidão às 15h. No Grafana, o gráfico de latência p95 mostra o pico às 15h e o pool de conexões do banco saturado. Você abre um trace no Jaeger e vê que a requisição passou 2,8s esperando uma conexão. Sem observabilidade, você estaria adivinhando.",
         "mapa": [
           {
             "t": "Observabilidade",
             "f": [
-              { "t": "Logs", "f": [{ "t": "Eventos detalhados" }] },
-              { "t": "Métricas", "f": [{ "t": "Actuator + Micrometer" }, { "t": "Prometheus coleta" }, { "t": "Grafana exibe" }] },
-              { "t": "Traces", "f": [{ "t": "Caminho de uma requisição entre serviços" }, { "t": "Jaeger" }] }
+              {
+                "t": "3 pilares",
+                "f": [
+                  {
+                    "t": "Métricas (Micrometer -> Prometheus -> Grafana)"
+                  },
+                  {
+                    "t": "Logs (JSON, com traceId)"
+                  },
+                  {
+                    "t": "Traces (OpenTelemetry -> Jaeger)"
+                  }
+                ]
+              },
+              {
+                "t": "Métricas que importam",
+                "f": [
+                  {
+                    "t": "Golden signals: latência, tráfego, erros, saturação"
+                  },
+                  {
+                    "t": "Percentis (p95/p99), não só média"
+                  },
+                  {
+                    "t": "Métricas de negócio (produtos_criados_total)"
+                  }
+                ]
+              },
+              {
+                "t": "Alertas (rules.yml)",
+                "f": [
+                  {
+                    "t": "App fora do ar"
+                  },
+                  {
+                    "t": "Erro 5xx alto"
+                  },
+                  {
+                    "t": "Circuit breaker aberto"
+                  }
+                ]
+              },
+              {
+                "t": "Spring Boot",
+                "f": [
+                  {
+                    "t": "Actuator (/health, /prometheus)"
+                  },
+                  {
+                    "t": "Probes liveness/readiness"
+                  },
+                  {
+                    "t": "Amostragem de traces"
+                  }
+                ]
+              }
             ]
           }
         ]
@@ -196,42 +676,76 @@
           "p": "Qual o papel do Spring Boot Actuator?",
           "r": "Ele expõe endpoints operacionais da aplicação, como saúde (health), informações e métricas. Combinado com o Micrometer, publica as métricas em formato que o Prometheus consegue coletar."
         }
-      ]
+      ],
+      "exemplos": [
+        {
+          "titulo": "Métrica de negócio no ProdutoService",
+          "explicacao": "Trecho real. O contador `produtos.criados` aparece no Prometheus como `produtos_criados_total`.",
+          "linguagem": "java",
+          "codigo": "public ProdutoService(ProdutoRepository repository, MeterRegistry registry) {\n    this.repository = repository;\n    this.produtosCriados = Counter.builder(\"produtos.criados\")\n            .description(\"Quantidade de produtos criados\")\n            .register(registry);\n}\n\n@Transactional\npublic ProdutoResponse criar(ProdutoRequest req) {\n    Produto salvo = repository.save(new Produto(req.nome(), req.descricao(), req.preco(), req.estoque()));\n    produtosCriados.increment();\n    return ProdutoResponse.de(salvo);\n}"
+        },
+        {
+          "titulo": "Um alerta no Prometheus",
+          "explicacao": "Trecho real do `rules.yml`. Dispara se mais de 5% das requisições falharem com 5xx por 5 minutos. Use como modelo para o seu alerta.",
+          "linguagem": "yaml",
+          "codigo": "- alert: TaxaDeErro5xxAlta\n  expr: |\n    sum(rate(http_server_requests_seconds_count{status=~\"5..\"}[5m]))\n      / sum(rate(http_server_requests_seconds_count[5m])) > 0.05\n  for: 5m\n  labels:\n    severity: warning\n  annotations:\n    summary: \"Mais de 5% das requisições estão falhando com erro 5xx\""
+        },
+        {
+          "titulo": "Latência p95 para um painel do Grafana",
+          "explicacao": "Funciona porque o `application.yml` habilita `percentiles-histogram` para `http.server.requests`. Cole na consulta de um painel novo.",
+          "linguagem": "promql",
+          "codigo": "histogram_quantile(0.95,\n  sum by (le) (rate(http_server_requests_seconds_bucket[5m])))"
+        }
+      ],
+      "exercicio": "Crie uma métrica `produtos_estoque_baixo` e um alerta para quando ela passar de 10.\n\nDica: use um `Gauge` do Micrometer que conta os produtos com estoque baixo e adicione o alerta em `rules.yml`.\n\nPronto quando: a métrica aparece no Prometheus e o alerta fica em Pending ou Firing depois de você cadastrar produtos com estoque 0."
     },
     {
-      "n": 6,
-      "titulo": "Testes e portfólio",
-      "objetivo": "Cobrir o projeto com testes e transformá-lo em um item de portfólio.",
+      "n": 9,
+      "titulo": "Projeto final",
+      "objetivo": "Seu crud-observavel evoluído, publicado no GitHub. Semana planejada na sua trilha.",
       "tarefas": [
-        "Escrever testes unitários do service com Mockito",
-        "Escrever um teste de integração do repository",
-        "Rodar `mvn verify` e conferir que tudo passa",
-        "Revisar o README com instruções claras de execução",
-        "Publicar o projeto no GitHub"
+        "Revisar o README e a arquitetura",
+        "Cobrir os fluxos principais com testes",
+        "Publicar com CI no GitHub Actions",
+        "Escrever um post contando a jornada"
       ],
       "conceito": {
-        "titulo": "Pirâmide de testes",
-        "analogia": "Na avaliação escolar existem a diagnóstica, a formativa e a somativa. Cada uma tem um momento e um custo. Os testes unitários são como as verificações rápidas e frequentes em sala, e os de ponta a ponta são como a prova final: valiosas, mas caras e poucas.",
-        "cotidiano": "Ao montar um carro, você testa cada peça na bancada (rápido e barato), depois o motor montado e, por fim, faz um test drive (lento e caro).",
+        "titulo": "Projeto final",
+        "analogia": "É o projeto de fim de ano: junta o que foi estudado em algo que a turma vê.",
+        "cotidiano": "A feira de ciências: o resultado e a explicação valem juntos.",
         "mapa": [
           {
-            "t": "Pirâmide de testes",
+            "t": "Projeto final",
             "f": [
-              { "t": "Unitários", "f": [{ "t": "Muitos, rápidos, com mocks" }] },
-              { "t": "Integração", "f": [{ "t": "Banco e camadas reais" }, { "t": "Testcontainers" }] },
-              { "t": "Ponta a ponta", "f": [{ "t": "Poucos, lentos" }] }
+              {
+                "t": "README e diagrama"
+              },
+              {
+                "t": "Testes"
+              },
+              {
+                "t": "CI"
+              },
+              {
+                "t": "Post"
+              }
             ]
           }
         ]
       },
+      "exemplos": [
+        {
+          "titulo": "Workflow mínimo de CI",
+          "explicacao": "Roda os testes a cada push.",
+          "linguagem": "yaml",
+          "codigo": "name: ci\non: [push]\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-java@v4\n        with: { distribution: temurin, java-version: 25 }\n      - run: ./mvnw -B verify"
+        }
+      ],
+      "exercicio": "Publique o repositório com CI verde.\n\nPronto quando: o badge de build aparece no README.",
       "perguntas": [
         {
-          "p": "Qual a diferença entre teste unitário e de integração?",
-          "r": "O unitário testa uma unidade isolada, com dependências simuladas (mocks), e roda em milissegundos. O de integração testa componentes juntos, como o repository com um banco real, e valida que as peças funcionam em conjunto."
-        },
-        {
-          "p": "Para que serve o Testcontainers?",
-          "r": "Ele sobe contêineres Docker descartáveis, como um PostgreSQL de verdade, durante os testes. Assim, os testes de integração rodam contra a mesma tecnologia de produção, em vez de um banco em memória que pode se comportar diferente."
+          "p": "Por que publicar com CI?",
+          "r": "Mostra que os testes rodam em ambiente limpo, o que pesa em portfólio."
         }
       ]
     }
