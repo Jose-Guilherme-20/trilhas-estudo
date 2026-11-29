@@ -1,0 +1,239 @@
+{
+  "id": "java",
+  "titulo": "Java e Spring Boot",
+  "subtitulo": "Segundo stack para quem já vem do .NET · 6 semanas",
+  "sigla": "JV",
+  "semanas": [
+    {
+      "n": 1,
+      "titulo": "Linguagem e ferramentas",
+      "objetivo": "Instalar o ambiente, entender JVM e Maven e rodar um projeto Spring Boot pela primeira vez.",
+      "tarefas": [
+        "Instalar o JDK 21 e conferir com `java -version`",
+        "Entender a estrutura do `pom.xml` e o papel do Maven",
+        "Rodar `mvn verify` no projeto de estudo",
+        "Subir o projeto com `docker compose up -d --build`",
+        "Montar uma tabela de termos C# x Java (namespace/package, NuGet/Maven, interface, record)"
+      ],
+      "conceito": {
+        "titulo": "JVM e bytecode",
+        "analogia": "Imagine um plano de aula escrito em uma linguagem padronizada, como a BNCC, que qualquer escola consegue interpretar. O código Java é compilado para bytecode, que é esse plano padronizado. A JVM é a coordenação de cada escola: ela lê o mesmo plano e executa de acordo com a realidade local (Windows, Linux, Mac).",
+        "cotidiano": "Um arquivo PDF abre no celular, no notebook e na TV, porque cada aparelho tem um leitor próprio. O mesmo `.jar` roda em qualquer máquina que tenha uma JVM, sem recompilar.",
+        "mapa": [
+          {
+            "t": "Execução do Java",
+            "f": [
+              { "t": "Código-fonte (.java)" },
+              { "t": "Compilador javac", "f": [{ "t": "Gera bytecode (.class)" }] },
+              { "t": "JVM", "f": [{ "t": "Interpreta e compila em tempo de execução (JIT)" }, { "t": "Gerencia memória (garbage collector)" }] }
+            ]
+          },
+          {
+            "t": "Pacotes",
+            "f": [{ "t": "JDK: compilar e executar" }, { "t": "JRE: só executar" }]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "Qual a diferença entre JDK, JRE e JVM?",
+          "r": "A JVM é a máquina virtual que executa o bytecode. O JRE é a JVM mais as bibliotecas padrão, suficiente para rodar aplicações. O JDK inclui o JRE e as ferramentas de desenvolvimento, como o compilador javac. Hoje as distribuições costumam entregar só o JDK."
+        },
+        {
+          "p": "Para que serve o pom.xml e o que `mvn verify` faz?",
+          "r": "O pom.xml descreve o projeto: coordenadas, dependências, plugins e versão do Java. O comando `mvn verify` percorre o ciclo de vida do Maven até a fase verify: compila, roda os testes e empacota, e executa as verificações de integração configuradas."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "titulo": "Spring Boot e JPA",
+      "objetivo": "Construir um CRUD com camadas, injeção de dependência e persistência com JPA e Flyway.",
+      "tarefas": [
+        "Ler o controller, o service e o repository de Produto",
+        "Entender a injeção por construtor no Spring",
+        "Criar uma nova migration Flyway adicionando um campo ao produto",
+        "Criar um DTO de entrada e outro de saída para não expor a entidade",
+        "Testar os endpoints no Postman ou no Swagger"
+      ],
+      "conceito": {
+        "titulo": "Injeção de dependência (IoC)",
+        "analogia": "Na escola, o professor não sai pelos corredores atrás de projetor, giz e caderno de chamada: a coordenação entrega o que ele precisa antes da aula. No Spring, o contêiner faz esse papel. A classe declara do que precisa, e o framework entrega as peças prontas.",
+        "cotidiano": "Num restaurante, o garçom não cozinha nem compra os ingredientes. Ele recebe o pedido e conta com a cozinha, que foi montada por outra pessoa. A classe só usa o que lhe foi entregue.",
+        "mapa": [
+          {
+            "t": "Injeção de dependência",
+            "f": [
+              { "t": "Inversão de controle: o framework cria os objetos" },
+              { "t": "Formas de injetar", "f": [{ "t": "Construtor (recomendada)" }, { "t": "Setter" }, { "t": "Campo com @Autowired (evitar)" }] },
+              { "t": "Benefícios", "f": [{ "t": "Testes com mocks" }, { "t": "Baixo acoplamento" }] }
+            ]
+          },
+          {
+            "t": "Equivalente no .NET",
+            "f": [{ "t": "Services.AddScoped e construtor" }]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "Por que preferir injeção por construtor em vez de `@Autowired` no campo?",
+          "r": "Com construtor, as dependências ficam explícitas, podem ser `final` (imutáveis) e o objeto nunca existe em estado incompleto. Também facilita o teste unitário, porque basta passar mocks no construtor sem precisar do contêiner do Spring."
+        },
+        {
+          "p": "Por que não expor a entidade JPA diretamente na API?",
+          "r": "A entidade espelha o banco e pode conter campos internos, relacionamentos preguiçosos (lazy) e dados sensíveis. Expor isso acopla o contrato da API ao esquema do banco e pode causar vazamento de dados e erros de serialização. Um DTO define exatamente o que entra e o que sai."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "titulo": "Segurança",
+      "objetivo": "Entender autenticação com JWT, perfis de acesso e armazenamento seguro de senhas.",
+      "tarefas": [
+        "Fazer login com o usuário admin e guardar o token",
+        "Chamar um endpoint protegido com e sem token",
+        "Comparar o acesso dos perfis admin e leitor",
+        "Ler a configuração do Spring Security (deny by default)",
+        "Entender por que o segredo do JWT é validado na inicialização"
+      ],
+      "conceito": {
+        "titulo": "Autenticação x autorização",
+        "analogia": "A matrícula comprova quem é o aluno (autenticação). Já o que ele pode acessar, como o diário de classe ou a sala dos professores, depende do perfil (autorização). Estar matriculado não abre todas as portas da escola.",
+        "cotidiano": "No prédio comercial, o crachá na portaria prova quem você é. Depois, o elevador só deixa você subir aos andares da sua empresa. São duas verificações diferentes.",
+        "mapa": [
+          {
+            "t": "Segurança da API",
+            "f": [
+              { "t": "Autenticação: quem é você", "f": [{ "t": "Login com usuário e senha" }, { "t": "Senha com BCrypt" }] },
+              { "t": "Autorização: o que pode fazer", "f": [{ "t": "Perfis (admin, leitor)" }, { "t": "Deny by default" }] },
+              { "t": "JWT", "f": [{ "t": "Header, payload e assinatura" }, { "t": "Assinado, não criptografado" }] }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "Por que usar BCrypt e não um hash simples como SHA-256 para senhas?",
+          "r": "O BCrypt é propositalmente lento, usa salt aleatório por senha e tem fator de custo ajustável. Isso encarece ataques de força bruta e impede o uso de tabelas pré-calculadas. SHA-256 é rápido demais, o que ajuda quem ataca."
+        },
+        {
+          "p": "O conteúdo de um JWT é secreto?",
+          "r": "Não. O JWT normalmente é apenas assinado: qualquer pessoa pode decodificar o payload. A assinatura garante que o conteúdo não foi alterado, mas não esconde nada. Por isso não se coloca senha nem dado sensível dentro dele."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "titulo": "Resiliência",
+      "objetivo": "Proteger chamadas a serviços externos com Retry, Circuit Breaker, Bulkhead e Rate Limiter.",
+      "tarefas": [
+        "Chamar o endpoint que consulta a API de câmbio",
+        "Derrubar a API externa e observar o Retry em ação",
+        "Fazer o Circuit Breaker abrir e voltar a fechar",
+        "Entender a diferença entre Bulkhead e Rate Limiter",
+        "Ler a configuração do Resilience4j no application.yml"
+      ],
+      "conceito": {
+        "titulo": "Circuit Breaker",
+        "analogia": "Quando uma turma entra em tumulto, a coordenação suspende a atividade por um tempo em vez de insistir. Depois, libera uma tentativa pequena para ver se a calma voltou. O Circuit Breaker faz o mesmo com um serviço que está falhando: para de chamar, espera e testa aos poucos.",
+        "cotidiano": "O disjuntor da casa desarma quando há sobrecarga, para proteger a instalação. Só depois de resolver o problema você religa. Insistir em ligar tudo de novo pioraria a situação.",
+        "mapa": [
+          {
+            "t": "Padrões de resiliência",
+            "f": [
+              { "t": "Retry", "f": [{ "t": "Tenta de novo, com espera entre as tentativas" }] },
+              { "t": "Circuit Breaker", "f": [{ "t": "Fechado: chamadas normais" }, { "t": "Aberto: falha rápida" }, { "t": "Meio-aberto: testa algumas chamadas" }] },
+              { "t": "Bulkhead", "f": [{ "t": "Isola recursos para uma falha não derrubar tudo" }] },
+              { "t": "Rate Limiter", "f": [{ "t": "Limita chamadas por período" }] }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "Quais são os estados de um Circuit Breaker?",
+          "r": "Fechado (closed): as chamadas passam e as falhas são contadas. Aberto (open): ao passar do limite de falhas, as chamadas são rejeitadas de imediato por um tempo. Meio-aberto (half-open): após esse tempo, algumas chamadas de teste passam; se der certo ele fecha, se falhar volta a abrir."
+        },
+        {
+          "p": "Qual o risco de usar Retry sem backoff?",
+          "r": "Se muitos clientes repetem a chamada imediatamente, geram uma tempestade de requisições sobre um serviço que já está com problema, atrasando sua recuperação. O ideal é backoff exponencial com jitter e um número máximo de tentativas, combinado com Circuit Breaker."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "titulo": "Observabilidade",
+      "objetivo": "Enxergar o que a aplicação está fazendo com métricas, dashboards e tracing.",
+      "tarefas": [
+        "Abrir o endpoint de métricas do Actuator",
+        "Ver as métricas no Prometheus",
+        "Explorar o dashboard provisionado no Grafana",
+        "Gerar tráfego e achar o trace no Jaeger",
+        "Provocar falhas e ver o efeito nos gráficos"
+      ],
+      "conceito": {
+        "titulo": "Logs, métricas e traces",
+        "analogia": "Os logs são o diário de classe: o registro detalhado de cada aula. As métricas são o boletim: números que resumem o desempenho da turma. O trace é o acompanhamento do percurso de um aluno por todas as disciplinas, mostrando onde ele travou.",
+        "cotidiano": "Numa entrega de pedido, o log é o registro de cada parada do motoboy, a métrica é o tempo médio de entrega da semana e o trace é o mapa da rota de um pedido específico.",
+        "mapa": [
+          {
+            "t": "Observabilidade",
+            "f": [
+              { "t": "Logs", "f": [{ "t": "Eventos detalhados" }] },
+              { "t": "Métricas", "f": [{ "t": "Actuator + Micrometer" }, { "t": "Prometheus coleta" }, { "t": "Grafana exibe" }] },
+              { "t": "Traces", "f": [{ "t": "Caminho de uma requisição entre serviços" }, { "t": "Jaeger" }] }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "Qual a diferença entre log, métrica e trace?",
+          "r": "Log é um registro textual de um evento. Métrica é um valor numérico agregado ao longo do tempo, barato de armazenar e bom para alertas. Trace acompanha uma requisição específica entre componentes, mostrando onde o tempo foi gasto."
+        },
+        {
+          "p": "Qual o papel do Spring Boot Actuator?",
+          "r": "Ele expõe endpoints operacionais da aplicação, como saúde (health), informações e métricas. Combinado com o Micrometer, publica as métricas em formato que o Prometheus consegue coletar."
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "titulo": "Testes e portfólio",
+      "objetivo": "Cobrir o projeto com testes e transformá-lo em um item de portfólio.",
+      "tarefas": [
+        "Escrever testes unitários do service com Mockito",
+        "Escrever um teste de integração do repository",
+        "Rodar `mvn verify` e conferir que tudo passa",
+        "Revisar o README com instruções claras de execução",
+        "Publicar o projeto no GitHub"
+      ],
+      "conceito": {
+        "titulo": "Pirâmide de testes",
+        "analogia": "Na avaliação escolar existem a diagnóstica, a formativa e a somativa. Cada uma tem um momento e um custo. Os testes unitários são como as verificações rápidas e frequentes em sala, e os de ponta a ponta são como a prova final: valiosas, mas caras e poucas.",
+        "cotidiano": "Ao montar um carro, você testa cada peça na bancada (rápido e barato), depois o motor montado e, por fim, faz um test drive (lento e caro).",
+        "mapa": [
+          {
+            "t": "Pirâmide de testes",
+            "f": [
+              { "t": "Unitários", "f": [{ "t": "Muitos, rápidos, com mocks" }] },
+              { "t": "Integração", "f": [{ "t": "Banco e camadas reais" }, { "t": "Testcontainers" }] },
+              { "t": "Ponta a ponta", "f": [{ "t": "Poucos, lentos" }] }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "Qual a diferença entre teste unitário e de integração?",
+          "r": "O unitário testa uma unidade isolada, com dependências simuladas (mocks), e roda em milissegundos. O de integração testa componentes juntos, como o repository com um banco real, e valida que as peças funcionam em conjunto."
+        },
+        {
+          "p": "Para que serve o Testcontainers?",
+          "r": "Ele sobe contêineres Docker descartáveis, como um PostgreSQL de verdade, durante os testes. Assim, os testes de integração rodam contra a mesma tecnologia de produção, em vez de um banco em memória que pode se comportar diferente."
+        }
+      ]
+    }
+  ]
+}

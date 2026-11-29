@@ -1,0 +1,158 @@
+{
+  "id": "ingles",
+  "titulo": "Inglês técnico",
+  "subtitulo": "Fase 1 de imersão: leitura, escuta e primeira fala · 4 semanas",
+  "sigla": "EN",
+  "semanas": [
+    {
+      "n": 1,
+      "titulo": "Ler documentação",
+      "objetivo": "Criar o hábito de ler documentação técnica em inglês sem traduzir tudo.",
+      "tarefas": [
+        "Ler 20 minutos por dia da documentação do seu stack (Microsoft Learn ou Spring)",
+        "Anotar 5 termos novos por dia em um caderno ou planilha",
+        "Trocar o idioma da IDE e das ferramentas para inglês",
+        "Ler um README de um projeto open source popular",
+        "Resumir em duas frases, em inglês, o que leu na semana"
+      ],
+      "conceito": {
+        "titulo": "Leitura de fontes primárias",
+        "analogia": "Na Pedagogia, ler o texto original de um autor é diferente de ler um resumo sobre ele. Você capta nuances que a tradução perde. Ler a documentação oficial em inglês é a mesma ideia: é a fonte primária, atualizada primeiro e com os termos exatos que a comunidade usa.",
+        "cotidiano": "Assistir ao jogo ao vivo é diferente de ler a notícia do dia seguinte. A documentação original é o jogo ao vivo.",
+        "mapa": [
+          {
+            "t": "Leitura técnica",
+            "f": [
+              { "t": "Estratégia", "f": [{ "t": "Ler pelo contexto antes de consultar o dicionário" }, { "t": "Foco em verbos e substantivos-chave" }] },
+              { "t": "Vocabulário", "f": [{ "t": "5 termos por dia" }, { "t": "Revisar ao fim da semana" }] },
+              { "t": "Ambiente", "f": [{ "t": "IDE e ferramentas em inglês" }] }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "How would you describe your current role in two sentences?",
+          "r": "Exemplo de resposta: I'm a .NET backend developer with about four years of experience. I build and maintain APIs and automations, and I focus on performance and reliability. Adapte com o seu cargo e projeto atual."
+        },
+        {
+          "p": "What does the word 'deprecated' mean in documentation?",
+          "r": "It means a feature still works but is discouraged and may be removed in a future version, so you should migrate to the recommended alternative. Em português: obsoleto, em processo de descontinuação."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "titulo": "Escuta técnica",
+      "objetivo": "Treinar o ouvido com conteúdo técnico em inglês, com legendas.",
+      "tarefas": [
+        "Assistir a 2 vídeos técnicos curtos por dia com legenda em inglês (por exemplo Fireship)",
+        "Ouvir 1 episódio de podcast técnico na semana (Syntax, .NET Rocks)",
+        "Repetir em voz alta 3 frases que ouviu (shadowing)",
+        "Anotar expressões comuns de dev (e.g. 'under the hood', 'out of the box')",
+        "Escrever 3 linhas em inglês sobre o que aprendeu"
+      ],
+      "conceito": {
+        "titulo": "Input compreensível",
+        "analogia": "Na alfabetização, a criança aprende melhor quando o material está um passo acima do que ela já domina, nem fácil demais nem impossível. Para escuta em inglês é igual: conteúdo técnico que você já conhece o assunto, porque o contexto ajuda a entender as palavras novas.",
+        "cotidiano": "Ouvir uma explicação de um tema que você domina, como APIs, em inglês, é mais fácil do que ouvir uma conversa sobre um assunto desconhecido.",
+        "mapa": [
+          {
+            "t": "Escuta",
+            "f": [
+              { "t": "Com legenda em inglês no começo" },
+              { "t": "Assuntos que você já conhece" },
+              { "t": "Shadowing", "f": [{ "t": "Repetir logo após ouvir" }] }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "What does 'under the hood' mean?",
+          "r": "It refers to how something works internally, behind the visible interface. Example: Under the hood, the framework uses dependency injection. Em português: nos bastidores."
+        },
+        {
+          "p": "How do you ask someone to repeat or clarify something politely?",
+          "r": "Could you say that again, please? / Sorry, could you clarify what you mean by...? / Just to make sure I understood, you're saying that... Essas frases funcionam bem em reuniões e entrevistas."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "titulo": "Falar do seu trabalho",
+      "objetivo": "Perder o medo de falar, descrevendo seus projetos reais em voz alta.",
+      "tarefas": [
+        "Gravar um áudio de 1 minuto respondendo: What are you working on right now?",
+        "Ouvir a gravação e anotar 3 pontos para melhorar",
+        "Gravar de novo com as correções",
+        "Descrever em inglês a arquitetura de um projeto seu",
+        "Praticar com uma IA ou com um colega em uma conversa de 10 minutos"
+      ],
+      "conceito": {
+        "titulo": "Prática de fala com feedback",
+        "analogia": "O professor que dá feedback formativo ajuda o aluno a melhorar durante o processo, não só na nota final. Gravar a si mesmo e ouvir é um feedback formativo feito por você: você vê o erro enquanto ainda dá tempo de corrigir.",
+        "cotidiano": "O jogador que assiste ao vídeo do próprio jogo percebe falhas que não notou na hora. Sua gravação é esse vídeo.",
+        "mapa": [
+          {
+            "t": "Fala",
+            "f": [
+              { "t": "Gravar", "f": [{ "t": "1 minuto sobre o seu trabalho" }] },
+              { "t": "Ouvir e anotar melhorias" },
+              { "t": "Regravar" },
+              { "t": "Conversar com alguém ou com uma IA" }
+            ]
+          },
+          { "t": "Estrutura de resposta: contexto, ação, resultado" }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "Tell me about a project you worked on.",
+          "r": "Exemplo de estrutura: Context: I worked on a commissions platform for an insurance company. Action: I optimized a daily routine that processed millions of rows, using bulk operations and better indexes. Result: we improved performance by about 30%. Use contexto, ação e resultado, e troque pelos seus dados."
+        },
+        {
+          "p": "What technologies do you use daily?",
+          "r": "Exemplo: I mainly work with C# and .NET, ASP.NET Core and SQL Server. I also use Docker and Azure DevOps, and I have experience with Angular and React on the front end. Ajuste para o seu stack."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "titulo": "Explicar problemas",
+      "objetivo": "Aprender a relatar um bug, um impedimento e o andamento do trabalho em inglês.",
+      "tarefas": [
+        "Escrever 3 mensagens de commit em inglês no formato imperativo",
+        "Escrever a descrição de um pull request em inglês",
+        "Preparar um stand-up em inglês: yesterday, today, blockers",
+        "Explicar em voz alta um bug que você resolveu, passo a passo",
+        "Fazer uma simulação de entrevista de 15 minutos"
+      ],
+      "conceito": {
+        "titulo": "Comunicação objetiva no trabalho",
+        "analogia": "Um bom relatório pedagógico é claro e organizado: situação, o que foi feito e próximos passos. Um relato técnico em inglês segue a mesma lógica, e frases curtas e diretas valem mais do que frases longas e complicadas.",
+        "cotidiano": "Ao pedir uma informação por mensagem para a equipe, quem escreve o contexto, o problema e o que já tentou recebe resposta mais rápida.",
+        "mapa": [
+          {
+            "t": "Relato técnico",
+            "f": [
+              { "t": "Stand-up", "f": [{ "t": "Yesterday" }, { "t": "Today" }, { "t": "Blockers" }] },
+              { "t": "Commit", "f": [{ "t": "Verbo no imperativo: Fix, Add, Remove" }] },
+              { "t": "Bug", "f": [{ "t": "Context, problem, what I tried, next step" }] }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "How would you report a blocker in a stand-up?",
+          "r": "Exemplo: I'm blocked on the deployment because I don't have access to the staging environment. I've already asked the infrastructure team, and I'll follow up this afternoon. Diga o bloqueio, o que já tentou e o próximo passo."
+        },
+        {
+          "p": "What is a good commit message in English?",
+          "r": "Short, in the imperative mood, and specific. Example: Fix null reference when the SSO token is missing. Evite mensagens vagas como 'fix' ou 'changes'."
+        }
+      ]
+    }
+  ]
+}

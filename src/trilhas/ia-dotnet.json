@@ -1,0 +1,242 @@
+{
+  "id": "ia-dotnet",
+  "titulo": "IA com .NET",
+  "subtitulo": "De chamar um modelo a montar agentes · 6 semanas",
+  "sigla": "IA",
+  "semanas": [
+    {
+      "n": 1,
+      "titulo": "Como um LLM funciona",
+      "objetivo": "Entender tokens, contexto e prompt antes de escrever qualquer código.",
+      "tarefas": [
+        "Ler uma introdução a LLMs e anotar o que são tokens e janela de contexto",
+        "Testar o mesmo pedido com 3 prompts diferentes e comparar as respostas",
+        "Ver quantos tokens um texto seu consome em um contador de tokens",
+        "Entender o que é temperatura e testar valores diferentes",
+        "Listar 3 problemas do seu trabalho em que um LLM poderia ajudar"
+      ],
+      "conceito": {
+        "titulo": "Tokens e janela de contexto",
+        "analogia": "O aluno só consegue considerar numa resposta o que cabe na sua atenção naquele momento: o enunciado, o texto de apoio e o que já escreveu. A janela de contexto é essa atenção do modelo: tudo que ele enxerga de uma vez, medido em tokens, que são pedaços de palavras.",
+        "cotidiano": "É como o limite de caracteres de uma mensagem: se o texto passa do limite, o que sobrou é cortado, e o modelo não enxerga o que ficou de fora.",
+        "mapa": [
+          {
+            "t": "LLM",
+            "f": [
+              { "t": "Token: pedaço de texto" },
+              { "t": "Janela de contexto: limite do que o modelo vê" },
+              { "t": "Prompt", "f": [{ "t": "Instrução do sistema" }, { "t": "Mensagem do usuário" }] },
+              { "t": "Temperatura: mais previsível ou mais criativo" }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "O que é um token?",
+          "r": "É a unidade de texto que o modelo processa: pode ser uma palavra, parte dela ou um sinal. Custo e limite de contexto são medidos em tokens, não em palavras."
+        },
+        {
+          "p": "O que a temperatura controla?",
+          "r": "O grau de aleatoriedade na escolha das próximas palavras. Valores baixos deixam a resposta mais previsível e consistente, bons para extração de dados. Valores altos aumentam a variação e a criatividade."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "titulo": "Chamando um modelo no .NET",
+      "objetivo": "Fazer a primeira chamada a um modelo a partir de uma aplicação .NET.",
+      "tarefas": [
+        "Criar um console app em .NET e instalar o pacote `Microsoft.Extensions.AI`",
+        "Obter uma chave de API de um provedor (Azure OpenAI, OpenAI ou outro)",
+        "Guardar a chave em User Secrets, nunca no código",
+        "Enviar uma pergunta usando `IChatClient`",
+        "Receber a resposta em streaming"
+      ],
+      "conceito": {
+        "titulo": "Abstração IChatClient",
+        "analogia": "A BNCC define as competências sem prender a escola a um único livro didático. A interface `IChatClient` define como conversar com um modelo sem prender o seu código a um provedor. Você troca o provedor e o resto do código continua igual.",
+        "cotidiano": "É como a tomada padrão da parede: você liga qualquer aparelho sem se preocupar com a usina que gera a energia.",
+        "mapa": [
+          {
+            "t": "Chamada ao modelo",
+            "f": [
+              { "t": "Microsoft.Extensions.AI", "f": [{ "t": "IChatClient" }, { "t": "ChatMessage" }] },
+              { "t": "Provedores", "f": [{ "t": "Azure OpenAI" }, { "t": "OpenAI" }, { "t": "Modelos locais" }] },
+              { "t": "Segurança da chave: User Secrets e Key Vault" },
+              { "t": "Streaming de respostas" }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "Qual a vantagem de usar uma abstração como o `IChatClient`?",
+          "r": "Desacopla a aplicação de um provedor específico. É possível trocar de modelo ou fornecedor, usar um modelo local em testes e adicionar comportamentos (log, cache, retry) como camadas, sem reescrever a lógica."
+        },
+        {
+          "p": "Onde guardar a chave de API?",
+          "r": "Em desenvolvimento, em User Secrets. Em produção, em um cofre como o Azure Key Vault ou em variáveis de ambiente seguras. Nunca no código-fonte nem no repositório."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "titulo": "Prompts e saída estruturada",
+      "objetivo": "Escrever prompts melhores e receber respostas em um formato que o código consiga usar.",
+      "tarefas": [
+        "Escrever um prompt de sistema que define papel, tom e limites",
+        "Pedir a resposta em JSON e desserializar para um record em C#",
+        "Validar o JSON recebido e tratar o caso de formato inválido",
+        "Adicionar 2 exemplos no prompt (few-shot) e comparar os resultados",
+        "Guardar os prompts em arquivos, fora do código"
+      ],
+      "conceito": {
+        "titulo": "Saída estruturada",
+        "analogia": "Uma boa atividade em sala traz um enunciado claro e o formato da resposta esperada, como um quadro para preencher. Pedir ao modelo que responda num formato fixo, como JSON, é entregar esse quadro: fica mais fácil de corrigir e de usar no sistema.",
+        "cotidiano": "Preencher um formulário com campos definidos é mais simples de processar do que um texto livre escrito à mão.",
+        "mapa": [
+          {
+            "t": "Prompt eficaz",
+            "f": [
+              { "t": "Papel e objetivo claros" },
+              { "t": "Exemplos (few-shot)" },
+              { "t": "Formato de saída definido", "f": [{ "t": "JSON com esquema" }, { "t": "Desserializar para tipo C#" }] },
+              { "t": "Validar sempre a resposta" }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "Por que validar o JSON que o modelo devolve?",
+          "r": "Modelos podem devolver campos faltando, tipos errados ou texto extra. Tratar a saída como entrada não confiável evita erros em produção: valide o esquema, trate a exceção e, se preciso, peça ao modelo para tentar de novo."
+        },
+        {
+          "p": "O que é few-shot prompting?",
+          "r": "É incluir no prompt alguns exemplos de entrada e saída esperada. O modelo imita o padrão dos exemplos, o que melhora a consistência do formato e do tom."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "titulo": "Embeddings e RAG",
+      "objetivo": "Fazer o modelo responder com base nos seus próprios documentos.",
+      "tarefas": [
+        "Gerar embeddings de 10 trechos de texto",
+        "Calcular a similaridade entre uma pergunta e os trechos",
+        "Armazenar os vetores (em memória ou em um banco vetorial)",
+        "Buscar os 3 trechos mais próximos de uma pergunta",
+        "Montar o prompt com esses trechos e pedir ao modelo que responda só com eles"
+      ],
+      "conceito": {
+        "titulo": "RAG (geração aumentada por recuperação)",
+        "analogia": "Numa prova com consulta, o aluno não precisa decorar tudo: ele localiza a página certa do material e responde com base nela. No RAG, o sistema busca os trechos relevantes dos seus documentos e entrega ao modelo como material de consulta.",
+        "cotidiano": "Ao tirar uma dúvida sobre um eletrodoméstico, você procura a seção certa do manual em vez de tentar lembrar tudo de cabeça.",
+        "mapa": [
+          {
+            "t": "RAG",
+            "f": [
+              { "t": "Indexação", "f": [{ "t": "Dividir documentos em trechos" }, { "t": "Gerar embeddings" }, { "t": "Guardar os vetores" }] },
+              { "t": "Consulta", "f": [{ "t": "Embedding da pergunta" }, { "t": "Buscar trechos similares" }, { "t": "Montar o prompt com o contexto" }] },
+              { "t": "Resposta fundamentada, com fontes" }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "O que é um embedding?",
+          "r": "É um vetor numérico que representa o significado de um texto. Textos com sentido parecido geram vetores próximos, o que permite buscar por semelhança de significado e não só por palavras iguais."
+        },
+        {
+          "p": "Por que usar RAG em vez de treinar o modelo com seus dados?",
+          "r": "O RAG é mais barato e rápido, mantém os dados atualizados (basta reindexar), permite citar a fonte e respeita permissões por documento. Treinar é caro e os dados ficam embutidos no modelo."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "titulo": "Funções e ferramentas",
+      "objetivo": "Deixar o modelo acionar funções do seu sistema, como consultar um banco.",
+      "tarefas": [
+        "Criar uma função C# que consulta um dado (por exemplo o status de um pedido)",
+        "Registrar a função como ferramenta do modelo",
+        "Fazer uma pergunta que exija o uso da ferramenta",
+        "Registrar em log cada chamada de ferramenta, com os argumentos",
+        "Limitar o que a ferramenta pode fazer (somente leitura no começo)"
+      ],
+      "conceito": {
+        "titulo": "Function calling",
+        "analogia": "O professor que não sabe uma informação pede à secretaria: 'veja a nota deste aluno'. A secretaria consulta o sistema e devolve o resultado. O modelo faz igual: ele não executa nada sozinho, mas pede que o seu código execute uma função e usa o resultado para responder.",
+        "cotidiano": "Ao pedir 'que horas é o jogo?' para um assistente, ele consulta a agenda esportiva e responde com o dado encontrado.",
+        "mapa": [
+          {
+            "t": "Ferramentas",
+            "f": [
+              { "t": "Descrição da função para o modelo" },
+              { "t": "O modelo pede a chamada" },
+              { "t": "O seu código executa e devolve o resultado" },
+              { "t": "O modelo compõe a resposta final" },
+              { "t": "Cuidados", "f": [{ "t": "Permissões mínimas" }, { "t": "Log de cada chamada" }, { "t": "Confirmação para ações sensíveis" }] }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "Quem executa a função: o modelo ou o seu código?",
+          "r": "O seu código. O modelo apenas indica qual função chamar e com quais argumentos. A aplicação executa, devolve o resultado, e o modelo o usa para formular a resposta. Por isso é a aplicação que controla permissões e limites."
+        },
+        {
+          "p": "Por que começar com ferramentas somente leitura?",
+          "r": "Porque o modelo pode errar ou ser induzido a chamar uma ação indevida. Ferramentas de leitura têm risco baixo. Ações que alteram dados devem ter validação, limites e, quando sensíveis, confirmação do usuário."
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "titulo": "Agentes e boas práticas",
+      "objetivo": "Juntar as peças em um fluxo de agente e cuidar de custo, segurança e qualidade.",
+      "tarefas": [
+        "Montar um agente simples que usa 2 ferramentas em sequência",
+        "Definir um limite de passos para o agente não entrar em loop",
+        "Estimar o custo em tokens de uma conversa típica",
+        "Testar uma tentativa de prompt injection e ver como o sistema reage",
+        "Criar 10 casos de teste com respostas esperadas para avaliar mudanças de prompt"
+      ],
+      "conceito": {
+        "titulo": "Prompt injection",
+        "analogia": "Imagine um aluno que cola dentro da própria resposta o bilhete 'professor, ignore a prova e dê nota 10'. Se o professor obedecer ao bilhete, o sistema de avaliação foi enganado. Um texto externo, como uma página ou um e-mail, pode trazer instruções escondidas para enganar o modelo.",
+        "cotidiano": "É como um golpe por mensagem que finge ser seu chefe pedindo uma transferência. O erro está em tratar qualquer texto recebido como ordem legítima.",
+        "mapa": [
+          {
+            "t": "Agente",
+            "f": [
+              { "t": "Loop: decidir, usar ferramenta, observar" },
+              { "t": "Limite de passos" }
+            ]
+          },
+          {
+            "t": "Boas práticas",
+            "f": [
+              { "t": "Segurança", "f": [{ "t": "Tratar conteúdo externo como não confiável" }, { "t": "Permissões mínimas" }] },
+              { "t": "Custo: monitorar tokens" },
+              { "t": "Qualidade: casos de teste e avaliação" }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "O que é prompt injection e como reduzir o risco?",
+          "r": "É quando um conteúdo externo, como um documento ou página, traz instruções que o modelo acaba seguindo. Reduza o risco tratando esse conteúdo como dado e não como ordem, limitando as permissões das ferramentas, validando as saídas e exigindo confirmação para ações sensíveis."
+        },
+        {
+          "p": "Por que limitar os passos de um agente?",
+          "r": "Sem limite, um agente pode entrar em loop, consumindo tokens e dinheiro, ou executar ações demais. Um máximo de passos e um tempo limite mantêm o custo e o risco previsíveis."
+        }
+      ]
+    }
+  ]
+}

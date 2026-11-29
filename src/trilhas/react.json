@@ -1,0 +1,231 @@
+{
+  "id": "react",
+  "titulo": "React e React Native",
+  "subtitulo": "Da web ao mobile com o mesmo modelo mental · 6 semanas",
+  "sigla": "RN",
+  "semanas": [
+    {
+      "n": 1,
+      "titulo": "Componentes, props e estado",
+      "objetivo": "Pensar a interface como uma árvore de componentes e entender o fluxo de dados entre eles.",
+      "tarefas": [
+        "Criar um projeto com `npm create vite@latest` (template react-ts)",
+        "Dividir uma tela simples em 4 ou 5 componentes",
+        "Passar dados com props e tipá-las com TypeScript",
+        "Controlar um formulário com `useState`",
+        "Entender por que o estado não deve ser alterado diretamente"
+      ],
+      "conceito": {
+        "titulo": "Componentes e props",
+        "analogia": "Um plano de aula é montado por blocos reutilizáveis: acolhida, exposição, atividade, avaliação. Cada bloco recebe os parâmetros da turma (tema, tempo, materiais) e produz a atividade. Um componente React é esse bloco, e as props são os parâmetros que o professor entrega a ele.",
+        "cotidiano": "Num cardápio digital, cada prato usa o mesmo cartão com foto, nome e preço. O cartão é um componente e os dados de cada prato são as props.",
+        "mapa": [
+          {
+            "t": "Componente",
+            "f": [
+              { "t": "Função que devolve JSX" },
+              { "t": "Props", "f": [{ "t": "Entram de cima para baixo" }, { "t": "Somente leitura" }] },
+              { "t": "Estado", "f": [{ "t": "Pertence ao componente" }, { "t": "Mudou, a tela atualiza" }] }
+            ]
+          },
+          { "t": "Composição em vez de herança" }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "Qual a diferença entre props e estado?",
+          "r": "As props vêm do componente pai e são somente leitura para quem as recebe. O estado pertence ao próprio componente e pode mudar ao longo do tempo; quando muda, o React renderiza de novo. Dados que dois componentes precisam compartilhar sobem para o ancestral comum."
+        },
+        {
+          "p": "Por que não se altera o estado diretamente?",
+          "r": "O React identifica a mudança comparando referências. Se você altera o objeto ou o array original, a referência continua a mesma e o React pode não perceber. Por isso se cria um novo valor, por exemplo com spread, e o entrega ao setter."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "titulo": "Hooks e efeitos",
+      "objetivo": "Dominar `useEffect`, `useMemo`, `useRef` e criar hooks próprios.",
+      "tarefas": [
+        "Buscar dados de uma API dentro de um `useEffect`",
+        "Tratar os estados de carregando, erro e sucesso",
+        "Limpar um efeito (timer ou listener) no retorno do `useEffect`",
+        "Extrair a lógica repetida para um hook próprio, como `useLocalStorage`",
+        "Entender o array de dependências e o que acontece se ele estiver errado"
+      ],
+      "conceito": {
+        "titulo": "useEffect",
+        "analogia": "Depois que a aula acontece, o professor registra a frequência e organiza o material. É uma ação que acontece depois da aula, em reação ao que ocorreu. O `useEffect` roda depois que a tela é desenhada, e as dependências dizem em quais mudanças ele precisa rodar de novo.",
+        "cotidiano": "Ao sair de casa, você apaga as luzes e tranca a porta. O `useEffect` pode devolver uma função de limpeza que faz esse fechamento quando o componente sai da tela.",
+        "mapa": [
+          {
+            "t": "useEffect",
+            "f": [
+              { "t": "Roda após a renderização" },
+              { "t": "Array de dependências", "f": [{ "t": "Vazio: só na montagem" }, { "t": "Com valores: quando eles mudam" }] },
+              { "t": "Função de limpeza" },
+              { "t": "Usos", "f": [{ "t": "Buscar dados" }, { "t": "Assinaturas e timers" }] }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "O que acontece se esquecer uma dependência no `useEffect`?",
+          "r": "O efeito usa valores desatualizados de renderizações anteriores (closure obsoleta), causando bugs difíceis de notar. O linter com a regra de dependências avisa isso, e o ideal é seguir o aviso."
+        },
+        {
+          "p": "Quando criar um hook próprio?",
+          "r": "Quando a mesma lógica com estado ou efeitos aparece em mais de um componente. O hook próprio extrai essa lógica para uma função que começa com `use`, mantendo os componentes focados na interface."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "titulo": "Rotas e dados da API",
+      "objetivo": "Organizar telas com rotas e gerenciar dados do servidor de forma consistente.",
+      "tarefas": [
+        "Configurar o React Router com 3 rotas e um parâmetro de URL",
+        "Criar uma rota de detalhe que lê o id da URL",
+        "Montar um cliente HTTP centralizado, com a URL base em variável de ambiente",
+        "Experimentar o TanStack Query para cache e recarregamento",
+        "Tratar erros de rede com uma mensagem amigável"
+      ],
+      "conceito": {
+        "titulo": "Estado do servidor x estado da interface",
+        "analogia": "Os dados oficiais do aluno ficam no sistema da secretaria, e o professor trabalha com uma cópia na sala. É preciso saber quando essa cópia está desatualizada e buscá-la de novo. O estado do servidor tem dono externo e precisa de cache e sincronização, diferente de um simples botão aberto ou fechado.",
+        "cotidiano": "O aplicativo do banco mostra seu saldo, mas o saldo verdadeiro está no banco. A tela guarda uma cópia e a atualiza quando você puxa para recarregar.",
+        "mapa": [
+          {
+            "t": "Dados no front-end",
+            "f": [
+              { "t": "Estado da interface", "f": [{ "t": "Modal aberto, aba ativa" }, { "t": "useState" }] },
+              { "t": "Estado do servidor", "f": [{ "t": "Lista de produtos, usuário" }, { "t": "Cache e revalidação" }, { "t": "TanStack Query" }] }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "Por que separar estado do servidor de estado da interface?",
+          "r": "O estado do servidor é assíncrono, compartilhado e pode ficar desatualizado, então exige cache, carregamento, erro e revalidação. Bibliotecas como o TanStack Query resolvem isso, e o `useState` fica para o que é só da interface."
+        },
+        {
+          "p": "Onde guardar a URL base da API?",
+          "r": "Em variáveis de ambiente, lidas no build (por exemplo `import.meta.env` no Vite). Assim muda por ambiente sem alterar código. Lembre que tudo que vai para o navegador é público, então nunca coloque segredos ali."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "titulo": "React Native e Expo",
+      "objetivo": "Levar o que aprendeu para o mobile, entendendo o que muda em relação à web.",
+      "tarefas": [
+        "Criar um app com `npx create-expo-app`",
+        "Rodar no celular com o Expo Go ou em um emulador",
+        "Trocar `div` e `span` por `View` e `Text` e ver o resultado",
+        "Criar duas telas e navegar entre elas com o Expo Router",
+        "Listar as diferenças entre web e nativo que você encontrou"
+      ],
+      "conceito": {
+        "titulo": "Componentes nativos",
+        "analogia": "O mesmo plano de aula pode ser aplicado em salas diferentes, mas o material muda: na sala de informática se usa o computador e no pátio, o jogo. No React Native, a lógica em React é a mesma, mas os blocos viram componentes nativos do celular (`View`, `Text`) em vez de elementos HTML.",
+        "cotidiano": "A mesma receita pode ser feita no fogão a gás ou na panela elétrica. O modo de preparo é igual, mas os utensílios são outros.",
+        "mapa": [
+          {
+            "t": "React Native",
+            "f": [
+              { "t": "Mesmo React", "f": [{ "t": "Componentes, props, hooks" }] },
+              { "t": "Muda a base", "f": [{ "t": "View, Text, Pressable em vez de HTML" }, { "t": "Sem CSS: StyleSheet" }] },
+              { "t": "Expo", "f": [{ "t": "Ferramentas e bibliotecas prontas" }, { "t": "Expo Router para navegação" }] }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "O que o Expo adiciona ao React Native puro?",
+          "r": "Ele fornece um conjunto de ferramentas e bibliotecas: criação do projeto, execução com Expo Go, módulos nativos prontos (câmera, arquivos, etc.), roteamento e o serviço de build EAS. Reduz a configuração nativa de Android e iOS."
+        },
+        {
+          "p": "Por que não existe `div` ou CSS comum no React Native?",
+          "r": "Porque a interface é desenhada com componentes nativos do sistema, não com o navegador. Os estilos são objetos JavaScript (`StyleSheet`) que usam um subconjunto de propriedades do Flexbox, com direção de coluna por padrão."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "titulo": "Estilo e listas no mobile",
+      "objetivo": "Construir telas responsivas e listas eficientes.",
+      "tarefas": [
+        "Montar uma tela com Flexbox (coluna, linha, espaçamento)",
+        "Renderizar uma lista longa com `FlatList`",
+        "Usar `keyExtractor` e `renderItem` corretamente",
+        "Adicionar puxar para atualizar e estado de lista vazia",
+        "Testar a tela em um celular pequeno e em um grande"
+      ],
+      "conceito": {
+        "titulo": "FlatList e virtualização",
+        "analogia": "O professor não leva todos os livros da biblioteca para a sala, só os da aula do dia, e vai trocando conforme precisa. A `FlatList` renderiza apenas os itens visíveis na tela e reaproveita os componentes à medida que você rola.",
+        "cotidiano": "Numa esteira de aeroporto, você só vê as malas que passam na sua frente. As outras estão fora do campo de visão e só entram na vez delas.",
+        "mapa": [
+          {
+            "t": "Listas",
+            "f": [
+              { "t": "ScrollView: renderiza tudo" },
+              { "t": "FlatList: renderiza o que aparece", "f": [{ "t": "data e renderItem" }, { "t": "keyExtractor" }, { "t": "Menos memória" }] }
+            ]
+          }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "Por que usar `FlatList` em vez de `ScrollView` com `map`?",
+          "r": "O `ScrollView` monta todos os itens de uma vez, o que consome memória e deixa a tela lenta em listas grandes. A `FlatList` virtualiza: renderiza só os itens próximos da área visível."
+        },
+        {
+          "p": "Para que serve o `keyExtractor`?",
+          "r": "Ele informa uma chave estável e única para cada item. Com isso o React identifica corretamente quais itens mudaram, evitando renderizações desnecessárias e comportamento estranho ao reordenar ou remover itens."
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "titulo": "Autenticação, dados locais e build",
+      "objetivo": "Fechar o ciclo: logar na API, guardar o token com segurança e gerar o app.",
+      "tarefas": [
+        "Implementar a tela de login chamando a API",
+        "Guardar o token com `expo-secure-store`",
+        "Enviar o token no cabeçalho Authorization das requisições",
+        "Tratar a expiração do token e voltar para o login",
+        "Gerar um build de teste com o EAS Build"
+      ],
+      "conceito": {
+        "titulo": "Armazenamento seguro de token",
+        "analogia": "O boletim vai para casa dentro de um envelope lacrado, enquanto o cartaz do mural é público. Dados sensíveis, como o token de acesso, precisam ficar guardados num lugar protegido, não à vista.",
+        "cotidiano": "Você guarda a chave da casa no bolso ou num cofre, não pendurada na porta. O SecureStore usa o cofre do sistema (Keychain no iOS e Keystore no Android).",
+        "mapa": [
+          {
+            "t": "Dados no dispositivo",
+            "f": [
+              { "t": "AsyncStorage: dados comuns" },
+              { "t": "SecureStore: segredos", "f": [{ "t": "Tokens" }, { "t": "Keychain e Keystore" }] },
+              { "t": "Nunca guardar senha em texto puro" }
+            ]
+          },
+          { "t": "Build com EAS" }
+        ]
+      },
+      "perguntas": [
+        {
+          "p": "Por que não guardar o token no AsyncStorage?",
+          "r": "O AsyncStorage não é criptografado, então o conteúdo pode ser lido em um aparelho comprometido ou em um backup. O SecureStore guarda os dados no armazenamento seguro do sistema operacional, mais adequado para tokens."
+        },
+        {
+          "p": "O que fazer quando a API devolve 401 por token expirado?",
+          "r": "Interceptar a resposta, tentar renovar o token (se houver refresh token) e repetir a requisição. Se não for possível renovar, limpar o token guardado e levar o usuário para a tela de login."
+        }
+      ]
+    }
+  ]
+}

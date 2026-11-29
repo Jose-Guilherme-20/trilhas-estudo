@@ -1,0 +1,206 @@
+:root {
+  --bg: #faf9f5;
+  --surface: #ffffff;
+  --texto: #1f1e1d;
+  --texto-2: #5f5e5a;
+  --borda: rgba(0, 0, 0, 0.12);
+  --destaque: #185fa5;
+  --destaque-bg: #e6f1fb;
+  --ok: #3b6d11;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--bg);
+}
+
+:root[data-tema='escuro'] {
+  --bg: #1a1a18;
+  --surface: #242422;
+  --texto: #ecebe6;
+  --texto-2: #a5a39a;
+  --borda: rgba(255, 255, 255, 0.14);
+  --destaque: #85b7eb;
+  --destaque-bg: #0c447c;
+  --ok: #97c459;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--destaque);
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 0.5px solid var(--borda);
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.marca {
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.conteudo {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.h1 { font-size: 24px; font-weight: 500; margin: 8px 0; }
+.h2 { font-size: 19px; font-weight: 500; margin: 20px 0 6px; }
+.h3 { font-size: 16px; font-weight: 500; margin: 0 0 10px; }
+.lead { color: var(--texto-2); margin-top: 0; }
+.muted { color: var(--texto-2); }
+.pequeno { font-size: 13px; }
+
+.btn {
+  font: inherit;
+  font-size: 14px;
+  color: var(--texto);
+  background: transparent;
+  border: 0.5px solid var(--borda);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.btn:hover { background: var(--destaque-bg); }
+
+.link {
+  font: inherit;
+  font-size: 13px;
+  background: none;
+  border: none;
+  color: var(--destaque);
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.busca {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  color: var(--texto);
+  background: var(--surface);
+  border: 0.5px solid var(--borda);
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  display: block;
+  background: var(--surface);
+  border: 0.5px solid var(--borda);
+  border-radius: 12px;
+  padding: 14px;
+  text-decoration: none;
+  color: var(--texto);
+}
+.card:hover { border-color: var(--destaque); }
+.card-titulo { font-size: 17px; font-weight: 500; margin: 6px 0 2px; }
+.card p { margin: 0 0 10px; }
+
+.sigla {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--destaque-bg);
+  color: var(--destaque);
+}
+
+.progresso {
+  height: 6px;
+  background: var(--borda);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+.progresso-barra {
+  height: 100%;
+  background: var(--destaque);
+  transition: width 0.2s;
+}
+
+.lista { list-style: none; padding: 0; margin: 0; }
+.linha {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  border-bottom: 0.5px solid var(--borda);
+  text-decoration: none;
+}
+
+.voltar { font-size: 14px; }
+
+.semanas { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+.pilula {
+  font: inherit;
+  font-size: 14px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  color: var(--texto);
+  background: transparent;
+  border: 0.5px solid var(--borda);
+  cursor: pointer;
+}
+.pilula.ativa { background: var(--texto); color: var(--bg); }
+.ok { color: var(--ok); }
+.pilula.ativa .ok { color: var(--bg); }
+
+.bloco {
+  background: var(--surface);
+  border: 0.5px solid var(--borda);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 14px 0;
+}
+
+.tarefas { list-style: none; padding: 0; margin: 0; }
+.tarefas label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.tarefas input { margin-top: 5px; width: 16px; height: 16px; }
+.tarefas .feita span { color: var(--texto-2); text-decoration: line-through; }
+
+.abas { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.aba {
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  color: var(--texto);
+  background: transparent;
+  border: 0.5px solid var(--borda);
+  cursor: pointer;
+}
+.aba.ativa { background: var(--destaque-bg); color: var(--destaque); border-color: var(--destaque); }
+
+.arvore { margin: 0 0 12px; padding-left: 20px; }
+.arvore .arvore { margin: 2px 0; }
+
+.pergunta { border-top: 0.5px solid var(--borda); padding: 8px 0; }
+.pergunta:first-of-type { border-top: none; }
+.pergunta summary { cursor: pointer; font-weight: 500; }
+.pergunta p { margin: 8px 0 0; color: var(--texto-2); }
+
+.rodape-nav { display: flex; justify-content: space-between; margin: 20px 0 40px; }
